@@ -72,18 +72,18 @@ public class CarrierService {
 
         List<Waybill> bills = waybillMapper.selectList(Wrappers.<Waybill>lambdaQuery()
                 .eq(Waybill::getDriverId, me.getId())
-                .in(Waybill::getStatus, "PENDING_PICKUP", "IN_TRANSIT", "ARRIVED")
+                .in(Waybill::getStatus, WaybillStatus.PENDING_PICKUP, WaybillStatus.IN_TRANSIT, WaybillStatus.ARRIVED)
                 .orderByAsc(Waybill::getEstimateTime));
         List<Map<String, Object>> list = new ArrayList<>();
         for (Waybill w : bills) {
             String taskStatus = switch (w.getStatus()) {
-                case "PENDING_PICKUP" -> "PENDING";
-                case "ARRIVED" -> "ARRIVED";
+                case WaybillStatus.PENDING_PICKUP -> "PENDING";
+                case WaybillStatus.ARRIVED -> WaybillStatus.ARRIVED;
                 default -> "RUNNING";
             };
             // 待签收仍归在「进行中」页签下：单子还没结束，司机得能在同一个列表里找到它去签收，
             // 单独开一个页签反而会让「进行中」看起来像清空了
-            String tabKey = "ARRIVED".equals(taskStatus) ? "RUNNING" : taskStatus;
+            String tabKey = WaybillStatus.ARRIVED.equals(taskStatus) ? "RUNNING" : taskStatus;
             if (tab != null && !tab.equals(tabKey)) {
                 continue;
             }
@@ -105,7 +105,7 @@ public class CarrierService {
     public Map<String, Object> pool() {
         LoginUser me = requireDriver();
         List<Waybill> bills = waybillMapper.selectList(Wrappers.<Waybill>lambdaQuery()
-                .eq(Waybill::getStatus, "PENDING_PICKUP")
+                .eq(Waybill::getStatus, WaybillStatus.PENDING_PICKUP)
                 .isNull(Waybill::getDriverId)
                 .orderByAsc(Waybill::getCreatedAt));
         List<Map<String, Object>> list = new ArrayList<>();
@@ -114,7 +114,7 @@ public class CarrierService {
         }
         long running = waybillMapper.selectCount(Wrappers.<Waybill>lambdaQuery()
                 .eq(Waybill::getDriverId, me.getId())
-                .in(Waybill::getStatus, "IN_TRANSIT", "ARRIVED"));
+                .in(Waybill::getStatus, WaybillStatus.IN_TRANSIT, WaybillStatus.ARRIVED));
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("list", list);
         out.put("count", list.size());
@@ -134,7 +134,7 @@ public class CarrierService {
         if (w == null) {
             throw new BizException(404, "运单不存在");
         }
-        if (!"PENDING_PICKUP".equals(w.getStatus())) {
+        if (!WaybillStatus.PENDING_PICKUP.equals(w.getStatus())) {
             throw new BizException("该运单当前为「" + statusText(w.getStatus()) + "」，已不可认领");
         }
         if (w.getDriverId() != null) {
@@ -142,7 +142,7 @@ public class CarrierService {
         }
         int rows = waybillMapper.update(null, Wrappers.<Waybill>lambdaUpdate()
                 .eq(Waybill::getId, w.getId())
-                .eq(Waybill::getStatus, "PENDING_PICKUP")
+                .eq(Waybill::getStatus, WaybillStatus.PENDING_PICKUP)
                 .isNull(Waybill::getDriverId)
                 .set(Waybill::getDriverId, me.getId()));
         if (rows == 0) {
@@ -168,17 +168,17 @@ public class CarrierService {
     public Map<String, Object> pickup(String waybillNo) {
         LoginUser me = requireDriver();
         Waybill w = mustOwn(waybillNo, me.getId());
-        if (!"PENDING_PICKUP".equals(w.getStatus())) {
+        if (!WaybillStatus.canTransit(w.getStatus(), WaybillStatus.IN_TRANSIT)) {
             throw new BizException("该运单当前为「" + statusText(w.getStatus()) + "」，无需接单");
         }
         LocalDateTime now = LocalDateTime.now();
 
         Waybill patch = new Waybill();
-        patch.setStatus("IN_TRANSIT");
+        patch.setStatus(WaybillStatus.IN_TRANSIT);
         patch.setPickupTime(now);
         int rows = waybillMapper.update(patch, Wrappers.<Waybill>lambdaUpdate()
                 .eq(Waybill::getId, w.getId())
-                .eq(Waybill::getStatus, "PENDING_PICKUP"));
+                .eq(Waybill::getStatus, WaybillStatus.PENDING_PICKUP));
         if (rows == 0) {
             throw new BizException("运单状态已被其他操作改变，请刷新后重试");
         }
@@ -205,12 +205,12 @@ public class CarrierService {
     public Map<String, Object> handover(String waybillNo) {
         LoginUser me = requireDriver();
         Waybill w = mustOwn(waybillNo, me.getId());
-        if ("DELIVERED".equals(w.getStatus())) {
+        if (WaybillStatus.DELIVERED.equals(w.getStatus())) {
             throw new BizException("该运单已完成签收，无需再交付");
         }
         // 只有真正跑满全程、系统已标记到站，才允许点交付；
         // 否则成了「还没到就点交付」，站点那边会等一张根本不存在的货
-        if (!"ARRIVED".equals(w.getStatus())) {
+        if (!WaybillStatus.ARRIVED.equals(w.getStatus())) {
             throw new BizException("运单当前为「" + statusText(w.getStatus()) + "」，到站后才能确认交付");
         }
         if (w.getHandoverTime() != null) {
@@ -245,10 +245,10 @@ public class CarrierService {
     public Map<String, Object> reportLocation(LocationReportRequest req) {
         LoginUser me = requireDriver();
         Waybill w = mustOwn(req.getWaybillNo(), me.getId());
-        if ("ARRIVED".equals(w.getStatus())) {
+        if (WaybillStatus.ARRIVED.equals(w.getStatus())) {
             throw new BizException("运单已到站，等待交接签收，无需再上报位置");
         }
-        if (!"IN_TRANSIT".equals(w.getStatus())) {
+        if (!WaybillStatus.IN_TRANSIT.equals(w.getStatus())) {
             throw new BizException("运单未在运输中，无法上报位置");
         }
 
@@ -410,7 +410,7 @@ public class CarrierService {
             case "PENDING" -> "待接单";
             // 司机视角：到站后他要做的是「交付」而不是「签收」，
             // 已经点过交付的单只剩等客户签字，所以两个措辞必须分开
-            case "ARRIVED" -> w.getHandoverTime() == null ? "待交付" : "已交付 · 待客户签收";
+            case WaybillStatus.ARRIVED -> w.getHandoverTime() == null ? "待交付" : "已交付 · 待客户签收";
             default -> "进行中";
         });
         m.put("handoverTime", w.getHandoverTime());
@@ -433,14 +433,14 @@ public class CarrierService {
         LocalDateTime dayStart = LocalDate.now().atStartOfDay();
         List<Waybill> done = waybillMapper.selectList(Wrappers.<Waybill>lambdaQuery()
                 .eq(Waybill::getDriverId, driverId)
-                .eq(Waybill::getStatus, "DELIVERED")
+                .eq(Waybill::getStatus, WaybillStatus.DELIVERED)
                 .ge(Waybill::getDeliveredTime, dayStart));
         BigDecimal revenue = done.stream()
                 .map(w -> w.getFee() == null ? BigDecimal.ZERO : w.getFee())
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
         long running = waybillMapper.selectCount(Wrappers.<Waybill>lambdaQuery()
                 .eq(Waybill::getDriverId, driverId)
-                .eq(Waybill::getStatus, "IN_TRANSIT"));
+                .eq(Waybill::getStatus, WaybillStatus.IN_TRANSIT));
         long alarms = alarmRecordMapper.selectCount(Wrappers.<AlarmRecord>lambdaQuery()
                 .eq(AlarmRecord::getHandlerId, driverId)
                 .ge(AlarmRecord::getHandleTime, dayStart));

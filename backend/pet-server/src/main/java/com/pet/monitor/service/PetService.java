@@ -1,6 +1,7 @@
 package com.pet.monitor.service;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.pet.monitor.common.WaybillStatus;
 import com.pet.monitor.auth.LoginUser;
 import com.pet.monitor.auth.UserContext;
 import com.pet.monitor.common.BizException;
@@ -85,7 +86,7 @@ public class PetService {
         checkOwner(pet);
         long running = waybillMapper.selectCount(Wrappers.<Waybill>lambdaQuery()
                 .eq(Waybill::getPetId, id)
-                .in(Waybill::getStatus, "PENDING_PICKUP", "IN_TRANSIT", "ARRIVED"));
+                .in(Waybill::getStatus, WaybillStatus.PENDING_PICKUP, WaybillStatus.IN_TRANSIT, WaybillStatus.ARRIVED));
         if (running > 0) {
             throw new BizException("该宠物有进行中的运单，无法删除");
         }

@@ -58,9 +58,6 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class WaybillService {
 
-    private static final String STATUS_PENDING_PICKUP = "PENDING_PICKUP";
-    private static final String STATUS_CANCELLED = "CANCELLED";
-
     /** 基础运费含 200 km，超出部分按 sys_config 的 fee.per_km 另计 */
     private static final int BASIC_INCLUDED_KM = 200;
 
@@ -166,7 +163,7 @@ public class WaybillService {
         w.setWaybillNo(nextWaybillNo(now));
         w.setOwnerId(me.getId());
         w.setPetId(pet.getId());
-        w.setStatus(STATUS_PENDING_PICKUP);
+        w.setStatus(WaybillStatus.PENDING_PICKUP);
         w.setFromCity(req.getFrom().getCity());
         w.setFromDetail(req.getFrom().getDetail());
         w.setFromContact(req.getFrom().getContact());
@@ -230,8 +227,10 @@ public class WaybillService {
         if ("DRIVER".equals(me.getRole())) {
             throw new BizException(403, "司机不能取消运单，请联系客服处理");
         }
-        if (!STATUS_PENDING_PICKUP.equals(w.getStatus())) {
-            throw new BizException("运单当前为「" + statusText(w.getStatus()) + "」，不可取消");
+        if (!WaybillStatus.canTransit(w.getStatus(), WaybillStatus.CANCELLED)) {
+            // 流转表说不能取消，就不必再写一遍「哪些状态能取消」——
+            // 以后加状态只改 WaybillStatus 一处，这里自动跟着变
+            throw new BizException(WaybillStatus.rejectMessage(w.getStatus(), "取消"));
         }
 
         LocalDateTime now = LocalDateTime.now();
@@ -240,7 +239,7 @@ public class WaybillService {
 
         Waybill patch = new Waybill();
         patch.setId(w.getId());
-        patch.setStatus(STATUS_CANCELLED);
+        patch.setStatus(WaybillStatus.CANCELLED);
         patch.setCancelTime(now);
         patch.setCancelReason(reason);
         waybillMapper.updateById(patch);
@@ -483,11 +482,11 @@ public class WaybillService {
         // 交付与签收是两个主体：司机只做交付，签收只有客户本人能做。
         // 前端不再自己按状态猜按钮，由后端给出「你能做什么」，避免又出现司机端显示「签收」。
         LoginUser me = UserContext.required();
-        boolean active = "ARRIVED".equals(f.getStatus()) || "IN_TRANSIT".equals(f.getStatus());
+        boolean active = WaybillStatus.ARRIVED.equals(f.getStatus()) || WaybillStatus.IN_TRANSIT.equals(f.getStatus());
         boolean driverSelf = "DRIVER".equals(me.getRole()) && me.getId().equals(f.getDriverId());
         boolean ownerSelf = "OWNER".equals(me.getRole()) && me.getId().equals(f.getOwnerId());
         // 交付只在「已到站」之后可点：没到站就交付，站点会等一张不存在的货
-        vo.setCanHandover("ARRIVED".equals(f.getStatus()) && driverSelf && f.getHandoverTime() == null);
+        vo.setCanHandover(WaybillStatus.ARRIVED.equals(f.getStatus()) && driverSelf && f.getHandoverTime() == null);
         // 签收仅限货主本人：司机交付、客户签收，客服管理员都不代签
         vo.setCanSign(active && ownerSelf);
         vo.setFee(f.getFee());

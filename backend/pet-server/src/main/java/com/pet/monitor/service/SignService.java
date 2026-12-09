@@ -61,8 +61,9 @@ public class SignService {
         // 到站（ARRIVED）与在途（IN_TRANSIT）都能签收：司机有时忘了等到站标记，
         // 人已经在现场了不该被系统挡住；其余状态（待揽收/已取消/已完成）一律拒绝。
         // 提示语用中文状态名而不是枚举值 —— 用户不该看到 PENDING_PICKUP。
-        if (!"IN_TRANSIT".equals(w.getStatus()) && !"ARRIVED".equals(w.getStatus())) {
-            throw new BizException("运单当前为「" + WaybillStatus.text(w.getStatus()) + "」，不能签收");
+        // 合法流转收在 WaybillStatus 一处，新增状态时这里自动跟着变。
+        if (!WaybillStatus.canTransit(w.getStatus(), WaybillStatus.DELIVERED)) {
+            throw new BizException(WaybillStatus.rejectMessage(w.getStatus(), "签收"));
         }
 
         List<String> checks = req.getChecks() == null ? List.of() : req.getChecks();
@@ -84,7 +85,7 @@ public class SignService {
         int rows = waybillMapper.update(null, Wrappers.<Waybill>lambdaUpdate()
                 .eq(Waybill::getId, w.getId())
                 .isNull(Waybill::getSignReceiptNo)
-                .set(Waybill::getStatus, "DELIVERED")
+                .set(Waybill::getStatus, WaybillStatus.DELIVERED)
                 .set(Waybill::getDeliveredTime, now)
                 .set(Waybill::getProgress, 100)
                 .set(Waybill::getDistanceDone, w.getDistanceTotal())

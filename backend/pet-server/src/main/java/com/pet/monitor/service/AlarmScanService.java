@@ -1,6 +1,7 @@
 package com.pet.monitor.service;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.pet.monitor.common.WaybillStatus;
 import com.pet.monitor.algorithm.eta.EtaResult;
 import com.pet.monitor.algorithm.geo.Haversine;
 import com.pet.monitor.algorithm.geo.Polyline;
@@ -78,7 +79,7 @@ public class AlarmScanService {
         // 只扫「运输中」：到站（ARRIVED）的车已经停在目的地，静止、偏航、超时
         // 这几条路上规则对着一个停着的车跑只会产假告警；到站后的责任在司机现场交接
         List<Waybill> running = waybillMapper.selectList(Wrappers.<Waybill>lambdaQuery()
-                .eq(Waybill::getStatus, "IN_TRANSIT"));
+                .eq(Waybill::getStatus, WaybillStatus.IN_TRANSIT));
         if (running.isEmpty()) {
             return 0;
         }

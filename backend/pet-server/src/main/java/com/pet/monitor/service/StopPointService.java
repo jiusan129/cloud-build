@@ -1,6 +1,7 @@
 package com.pet.monitor.service;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.pet.monitor.common.WaybillStatus;
 import com.pet.monitor.algorithm.cluster.Dbscan;
 import com.pet.monitor.algorithm.cluster.GeoCluster;
 import com.pet.monitor.algorithm.geo.GeoPoint;
@@ -53,7 +54,7 @@ public class StopPointService {
     @Transactional
     public int recognize() {
         List<Waybill> running = waybillMapper.selectList(Wrappers.<Waybill>lambdaQuery()
-                .eq(Waybill::getStatus, "IN_TRANSIT"));
+                .eq(Waybill::getStatus, WaybillStatus.IN_TRANSIT));
         if (running.isEmpty()) {
             return 0;
         }

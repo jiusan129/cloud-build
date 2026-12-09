@@ -458,7 +458,7 @@ public class AdminService {
         boolean assigned = "ASSIGNED".equalsIgnoreCase(scope);
         com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<Waybill> q =
                 Wrappers.<Waybill>lambdaQuery()
-                        .eq(Waybill::getStatus, "PENDING_PICKUP")
+                        .eq(Waybill::getStatus, WaybillStatus.PENDING_PICKUP)
                         .orderByAsc(Waybill::getCreatedAt);
         if (assigned) {
             q.isNotNull(Waybill::getDriverId);
@@ -506,8 +506,8 @@ public class AdminService {
                 .orderByAsc(SysUser::getId));
         List<Map<String, Object>> out = new ArrayList<>();
         for (SysUser d : drivers) {
-            long running = countDriverBills(d.getId(), "IN_TRANSIT") + countDriverBills(d.getId(), "ARRIVED");
-            long pending = countDriverBills(d.getId(), "PENDING_PICKUP");
+            long running = countDriverBills(d.getId(), WaybillStatus.IN_TRANSIT) + countDriverBills(d.getId(), WaybillStatus.ARRIVED);
+            long pending = countDriverBills(d.getId(), WaybillStatus.PENDING_PICKUP);
             String plate = trim(d.getPlateNo());
             String workNo = trim(d.getWorkNo());
             Map<String, Object> m = new LinkedHashMap<>();
@@ -541,7 +541,7 @@ public class AdminService {
             throw new BizException(404, "运单不存在");
         }
         // 运输中改派会把已上报的轨迹算到新司机头上，进度/告警口径全乱，直接拦住
-        if (!"PENDING_PICKUP".equals(w.getStatus())) {
+        if (!WaybillStatus.PENDING_PICKUP.equals(w.getStatus())) {
             throw new BizException("运单当前为「" + waybillStatus(w.getStatus()) + "」，只有待揽收的运单可以派单");
         }
         Long old = w.getDriverId();
@@ -655,9 +655,9 @@ public class AdminService {
             if (bills.isEmpty()) {
                 continue;
             }
-            long done = bills.stream().filter(b -> "DELIVERED".equals(b.getStatus())).count();
+            long done = bills.stream().filter(b -> WaybillStatus.DELIVERED.equals(b.getStatus())).count();
             long onTime = bills.stream()
-                    .filter(b -> "DELIVERED".equals(b.getStatus()))
+                    .filter(b -> WaybillStatus.DELIVERED.equals(b.getStatus()))
                     .filter(b -> b.getEstimateTime() == null || b.getDeliveredTime() == null
                             || !b.getDeliveredTime().isAfter(b.getEstimateTime()))
                     .count();

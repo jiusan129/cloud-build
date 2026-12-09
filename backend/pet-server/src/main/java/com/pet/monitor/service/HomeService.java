@@ -1,6 +1,7 @@
 package com.pet.monitor.service;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.pet.monitor.common.WaybillStatus;
 import com.pet.monitor.auth.LoginUser;
 import com.pet.monitor.auth.UserContext;
 import com.pet.monitor.domain.entity.AlarmRecord;
@@ -57,14 +58,14 @@ public class HomeService {
         Long ownerId = "OWNER".equals(me.getRole()) ? me.getId() : null;
         Long driverId = "DRIVER".equals(me.getRole()) ? me.getId() : null;
 
-        WaybillListVO running = waybillService.list("IN_TRANSIT", 1, 10, null);
+        WaybillListVO running = waybillService.list(WaybillStatus.IN_TRANSIT, 1, 10, null);
         AlarmListVO alarms = alarmService.list(null, Boolean.FALSE, Boolean.TRUE);
 
         Map<String, Object> stats = new LinkedHashMap<>();
         stats.put("total", count(ownerId, driverId, null));
         stats.put("inTransit", running.getTotal());
-        stats.put("pendingPickup", count(ownerId, driverId, "PENDING_PICKUP"));
-        stats.put("delivered", count(ownerId, driverId, "DELIVERED"));
+        stats.put("pendingPickup", count(ownerId, driverId, WaybillStatus.PENDING_PICKUP));
+        stats.put("delivered", count(ownerId, driverId, WaybillStatus.DELIVERED));
         stats.put("unhandledAlarm", alarms.getUnhandled());
         stats.put("unreadMessage", messageMapper.selectCount(Wrappers.<Message>lambdaQuery()
                 .eq(Message::getUserId, me.getId())
@@ -99,7 +100,7 @@ public class HomeService {
         LocalDateTime dayStart = today.atStartOfDay();
         List<Waybill> todayDone = waybillMapper.selectList(Wrappers.<Waybill>lambdaQuery()
                 .eq(Waybill::getDriverId, me.getId())
-                .eq(Waybill::getStatus, "DELIVERED")
+                .eq(Waybill::getStatus, WaybillStatus.DELIVERED)
                 .ge(Waybill::getDeliveredTime, dayStart));
 
         Map<String, Object> out = new LinkedHashMap<>();
@@ -198,7 +199,7 @@ public class HomeService {
     private BigDecimal onTimeRate(Long driverId) {
         List<Waybill> done = waybillMapper.selectList(Wrappers.<Waybill>lambdaQuery()
                 .eq(Waybill::getDriverId, driverId)
-                .eq(Waybill::getStatus, "DELIVERED"));
+                .eq(Waybill::getStatus, WaybillStatus.DELIVERED));
         if (done.isEmpty()) {
             return BigDecimal.valueOf(100.0);
         }

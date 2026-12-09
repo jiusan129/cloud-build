@@ -1,6 +1,7 @@
 package com.pet.monitor.service;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.pet.monitor.common.WaybillStatus;
 import com.pet.monitor.algorithm.eta.EtaInput;
 import com.pet.monitor.algorithm.eta.EtaModel;
 import com.pet.monitor.algorithm.eta.EtaResult;
@@ -162,7 +163,7 @@ public class EtaService {
     private double historyTotalMin(WaybillFlat w, double totalKm) {
         if (w.getFromCity() != null && w.getToCity() != null) {
             List<Waybill> done = waybillMapper.selectList(Wrappers.<Waybill>lambdaQuery()
-                    .eq(Waybill::getStatus, "DELIVERED")
+                    .eq(Waybill::getStatus, WaybillStatus.DELIVERED)
                     .eq(Waybill::getFromCity, w.getFromCity())
                     .eq(Waybill::getToCity, w.getToCity())
                     .isNotNull(Waybill::getPickupTime)

@@ -1,6 +1,7 @@
 package com.pet.monitor.auth;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.pet.monitor.common.WaybillStatus;
 import com.pet.monitor.auth.vo.LoginVO;
 import com.pet.monitor.auth.vo.UserVO;
 import com.pet.monitor.common.BizException;
@@ -322,14 +323,14 @@ public class AuthService {
             labels.add(new UserVO.StatLabel("inTransit", "运输中"));
             labels.add(new UserVO.StatLabel("alarmCount", "待处理告警"));
             stats.put("totalWaybill", count(ownerId, null, null));
-            stats.put("inTransit", count(ownerId, null, "IN_TRANSIT") + count(ownerId, null, "ARRIVED"));
+            stats.put("inTransit", count(ownerId, null, WaybillStatus.IN_TRANSIT) + count(ownerId, null, WaybillStatus.ARRIVED));
             stats.put("alarmCount", 0);
         } else if (driverId != null) {
             labels.add(new UserVO.StatLabel("totalTask", "累计任务"));
             labels.add(new UserVO.StatLabel("running", "进行中"));
             labels.add(new UserVO.StatLabel("todayDone", "今日完成"));
             stats.put("totalTask", count(null, driverId, null));
-            stats.put("running", count(null, driverId, "IN_TRANSIT") + count(null, driverId, "ARRIVED"));
+            stats.put("running", count(null, driverId, WaybillStatus.IN_TRANSIT) + count(null, driverId, WaybillStatus.ARRIVED));
             stats.put("todayDone", todayDelivered(driverId));
         } else {
             labels.add(new UserVO.StatLabel("pendingTicket", "待处理工单"));
@@ -351,7 +352,7 @@ public class AuthService {
     private long todayDelivered(Long driverId) {
         return waybillMapper.selectCount(Wrappers.<Waybill>lambdaQuery()
                 .eq(Waybill::getDriverId, driverId)
-                .eq(Waybill::getStatus, "DELIVERED")
+                .eq(Waybill::getStatus, WaybillStatus.DELIVERED)
                 .ge(Waybill::getDeliveredTime, LocalDate.now().atStartOfDay()));
     }
 

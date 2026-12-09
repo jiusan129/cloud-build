@@ -1,6 +1,7 @@
 package com.pet.monitor.service;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.pet.monitor.common.WaybillStatus;
 import com.pet.monitor.algorithm.geo.Haversine;
 import com.pet.monitor.algorithm.geo.Polyline;
 import com.pet.monitor.domain.entity.Waybill;
@@ -125,7 +126,7 @@ public class RouteService {
     /** 启动时把在途运单的路径补齐，避免第一轮扫描因为「没有基线」而跳过 */
     public int ensureForActive() {
         List<Waybill> active = waybillMapper.selectList(Wrappers.<Waybill>lambdaQuery()
-                .in(Waybill::getStatus, List.of("IN_TRANSIT", "PENDING_PICKUP")));
+                .in(Waybill::getStatus, List.of(WaybillStatus.IN_TRANSIT, WaybillStatus.PENDING_PICKUP)));
         int n = 0;
         for (Waybill w : active) {
             try {

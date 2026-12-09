@@ -1,6 +1,7 @@
 package com.pet.monitor.service;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.pet.monitor.common.WaybillStatus;
 import com.pet.monitor.algorithm.geo.Haversine;
 import com.pet.monitor.algorithm.geo.Polyline;
 import com.pet.monitor.domain.entity.EnvSample;
@@ -55,9 +56,6 @@ public class TelemetryService {
     private final WaybillEventWriter eventWriter;
     private final WxSubscribeService wxPush;
 
-    /** 到站后仍要上报：终端没关，车停着也有温湿度与 GPS 漂移 */
-    private static final String STATUS_ARRIVED = "ARRIVED";
-
     /**
      * 到站后最多再留多少个静止点（含对应环境采样），默认 30 个。
      *
@@ -83,13 +81,13 @@ public class TelemetryService {
     public int tick() {
         LocalDateTime now = LocalDateTime.now().withNano(0);
         List<Waybill> running = waybillMapper.selectList(Wrappers.<Waybill>lambdaQuery()
-                .in(Waybill::getStatus, "IN_TRANSIT", STATUS_ARRIVED));
+                .in(Waybill::getStatus, WaybillStatus.IN_TRANSIT, WaybillStatus.ARRIVED));
         int moved = 0;
         for (Waybill w : running) {
             try {
                 // 到站的单留够静止点后就不再上报：签收前的责任在司机手上，
                 // 继续写只会让 track_point / env_sample 无限增长，对算法没有增量信息
-                long staticPts = STATUS_ARRIVED.equals(w.getStatus()) ? staticPoints(w) : 0;
+                long staticPts = WaybillStatus.ARRIVED.equals(w.getStatus()) ? staticPoints(w) : 0;
                 if (staticPts >= arrivedExtraLimit()) {
                     // 只在「刚好写满」这一轮打一条 info，后面每轮都是 debug，
                     // 否则到站的单会每个周期刷一行日志
@@ -156,7 +154,7 @@ public class TelemetryService {
         if (total > 0 && done >= total) {
             // 本功能上线前就跑到 100% 的老单，状态还挂在「运输中」，这里补一次转换；
             // 新单在 persist() 里到达终点的那一刻就已经转好了，这里的判断不会命中
-            if ("IN_TRANSIT".equals(w.getStatus())) {
+            if (WaybillStatus.IN_TRANSIT.equals(w.getStatus())) {
                 markArrived(w, now);
             }
             if (last == null) {
@@ -268,7 +266,8 @@ public class TelemetryService {
 
         // 跑满里程当场转「待签收」：早先要等司机点签收，库里一直挂着「运输中 100%」，
         // 客户端看到的是「明明到了还说在运输」，ETA 也会继续往已到站的单上算。
-        if (total > 0 && mileage >= total && "IN_TRANSIT".equals(w.getStatus())) {
+        if (total > 0 && mileage >= total
+                && WaybillStatus.canTransit(w.getStatus(), WaybillStatus.ARRIVED)) {
             markArrived(w, now);
         }
     }
@@ -285,8 +284,8 @@ public class TelemetryService {
     private void markArrived(Waybill w, LocalDateTime now) {
         int rows = waybillMapper.update(null, Wrappers.<Waybill>lambdaUpdate()
                 .eq(Waybill::getId, w.getId())
-                .eq(Waybill::getStatus, "IN_TRANSIT")
-                .set(Waybill::getStatus, STATUS_ARRIVED)
+                .eq(Waybill::getStatus, WaybillStatus.IN_TRANSIT)
+                .set(Waybill::getStatus, WaybillStatus.ARRIVED)
                 .set(Waybill::getProgress, 100));
         if (rows == 0) {
             return;

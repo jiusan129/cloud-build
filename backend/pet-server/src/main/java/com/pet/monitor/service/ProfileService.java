@@ -1,6 +1,7 @@
 package com.pet.monitor.service;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.pet.monitor.common.WaybillStatus;
 import com.pet.monitor.auth.AuthService;
 import com.pet.monitor.auth.LoginUser;
 import com.pet.monitor.auth.UserContext;
@@ -47,7 +48,7 @@ public class ProfileService {
                         .eq(Waybill::getOwnerId, me.getId()));
                 long inTransit = waybillMapper.selectCount(Wrappers.<Waybill>lambdaQuery()
                         .eq(Waybill::getOwnerId, me.getId())
-                        .in(Waybill::getStatus, "IN_TRANSIT", "ARRIVED"));
+                        .in(Waybill::getStatus, WaybillStatus.IN_TRANSIT, WaybillStatus.ARRIVED));
                 // 告警表没有 owner_id，走与告警列表同一条平铺查询，口径必然一致
                 int alarms = alarmRecordMapper.selectFlat(null, false, me.getId(), null, null).size();
                 stats.put("totalWaybill", total);
@@ -62,10 +63,10 @@ public class ProfileService {
                         .eq(Waybill::getDriverId, me.getId()));
                 long running = waybillMapper.selectCount(Wrappers.<Waybill>lambdaQuery()
                         .eq(Waybill::getDriverId, me.getId())
-                        .in(Waybill::getStatus, "IN_TRANSIT", "ARRIVED"));
+                        .in(Waybill::getStatus, WaybillStatus.IN_TRANSIT, WaybillStatus.ARRIVED));
                 long todayDone = waybillMapper.selectCount(Wrappers.<Waybill>lambdaQuery()
                         .eq(Waybill::getDriverId, me.getId())
-                        .eq(Waybill::getStatus, "DELIVERED")
+                        .eq(Waybill::getStatus, WaybillStatus.DELIVERED)
                         .ge(Waybill::getDeliveredTime, LocalDate.now().atStartOfDay()));
                 stats.put("totalTask", totalTask);
                 stats.put("running", running);

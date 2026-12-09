@@ -1,6 +1,7 @@
 package com.pet.monitor.service;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.pet.monitor.common.WaybillStatus;
 import com.pet.monitor.algorithm.eta.EtaResult;
 import com.pet.monitor.domain.dto.WaybillFlat;
 import com.pet.monitor.domain.entity.EtaPrediction;
@@ -44,7 +45,7 @@ public class EtaRecordService {
     public int record() {
         LocalDateTime now = LocalDateTime.now();
         List<Waybill> running = waybillMapper.selectList(Wrappers.<Waybill>lambdaQuery()
-                .eq(Waybill::getStatus, "IN_TRANSIT"));
+                .eq(Waybill::getStatus, WaybillStatus.IN_TRANSIT));
         int saved = 0;
         for (Waybill w : running) {
             try {
@@ -116,7 +117,7 @@ public class EtaRecordService {
     @Transactional
     public int backfill() {
         List<Waybill> done = waybillMapper.selectList(Wrappers.<Waybill>lambdaQuery()
-                .eq(Waybill::getStatus, "DELIVERED")
+                .eq(Waybill::getStatus, WaybillStatus.DELIVERED)
                 .isNotNull(Waybill::getDeliveredTime)
                 .ge(Waybill::getDeliveredTime, LocalDateTime.now().minusDays(7)));
         int filled = 0;

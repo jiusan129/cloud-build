@@ -1,6 +1,6 @@
 # 宠物运输全程监控小程序
 
-本科毕业设计前端工程（22 页面 / 四端角色 / 微信授权登录，原生小程序，当前数据层为本地 mock）。
+本科毕业设计前端工程（23 页面 / 四端角色 / 微信授权登录，原生小程序，当前数据层为本地 mock）。
 
 ## 一、快速开始
 
@@ -113,7 +113,7 @@ POST /auth/wxlogin { code, openid? }
 
 每项带 `mode` 字段：`reLaunch` 切根页面 / `navigate` 压栈进入（下单项，保留原生返回箭头）。当前页不属于该角色导航项时组件自动隐藏。
 
-## 五、页面清单（22）
+## 五、页面清单（23）
 
 | # | 路由 | 说明 | 所属角色 |
 |---|------|------|----------|
@@ -124,21 +124,22 @@ POST /auth/wxlogin { code, openid? }
 | 5 | pages/cs/home/home | 客服工单台：待处理工单（按级别排序）、回访、已办 | 客服端 |
 | 6 | pages/admin/home/home | 管理员看板：核心指标、趋势柱图、角色分布、承运商排行 | 管理员端 |
 | 7 | pages/admin/users/users | 账号管理：账号列表（启停）+ 员工绑定视图 | 管理员端 |
-| 8 | pages/waybill/list/list | 订单列表：状态筛选 + 搜索 + 分页（未登录显示登录引导，标题与数据按角色变化） | 四端共用 |
-| 9 | pages/waybill/detail/detail | 运单详情：状态头、宠物、地址、承运、时间轴 | 四端共用 |
-| 10 | pages/order/create/create | 下单寄运：三步表单 + 实时计价（游客看引导，非客户端看拦截提示） | 客户端 |
-| 11 | pages/track/track | 实时位置：map 轨迹 + 车辆信息卡 | 四端共用 |
-| 12 | pages/env/env | 环境监控：canvas 折线 + 阈值线 + 超标标红 | 四端共用 |
-| 13 | pages/alarm/list/list | 告警中心：级别筛选、未处理优先 | 四端共用 |
-| 14 | pages/alarm/detail/detail | 告警详情：规则、曲线片段、处理闭环 | 四端共用 |
-| 15 | pages/eta/eta | ETA 三模型对比：MAE / 置信度 / 融合结果 | 四端共用 |
-| 16 | pages/pet/list/list | 宠物档案：列表 + 弹层表单 | 客户端 |
-| 17 | pages/carrier/tasks/tasks | 我的运输任务：接单、上报位置、去签收 | 司机端 |
-| 18 | pages/sign/sign | 交接签收：健康检查 + 拍照 + 手写签名 | 司机/客户端 |
-| 19 | pages/message/message | 消息通知：告警/运单/系统分类 | 四端共用 |
-| 20 | pages/mine/mine | 个人中心：未登录为深色头图 + 登录引导 + 我的订单入口 + 通用菜单，登录后按角色渲染统计与菜单 | 四端共用 |
-| 21 | pages/help/help | 帮助中心：折叠 FAQ | 四端共用 |
-| 22 | pages/about/about | 关于页：技术栈、算法与实现（DBSCAN / 卡尔曼滤波 / 规则引擎）、数据说明与已知局限 | 四端共用 |
+| 8 | pages/admin/dispatch/dispatch | 派单中心：待派单 / 已派单两个视角，指派、改派、收回三个动作 | 管理员端 |
+| 9 | pages/waybill/list/list | 订单列表：状态筛选 + 搜索 + 分页（未登录显示登录引导，标题与数据按角色变化） | 四端共用 |
+| 10 | pages/waybill/detail/detail | 运单详情：状态头、宠物、地址、承运、时间轴 | 四端共用 |
+| 11 | pages/order/create/create | 下单寄运：三步表单 + 实时计价（游客看引导，非客户端看拦截提示） | 客户端 |
+| 12 | pages/track/track | 实时位置：map 轨迹 + 车辆信息卡 | 四端共用 |
+| 13 | pages/env/env | 环境监控：canvas 折线 + 阈值线 + 超标标红 | 四端共用 |
+| 14 | pages/alarm/list/list | 告警中心：级别筛选、未处理优先 | 四端共用 |
+| 15 | pages/alarm/detail/detail | 告警详情：规则、曲线片段、处理闭环 | 四端共用 |
+| 16 | pages/eta/eta | ETA 三模型对比：MAE / 置信度 / 融合结果 | 四端共用 |
+| 17 | pages/pet/list/list | 宠物档案：列表 + 弹层表单 | 客户端 |
+| 18 | pages/carrier/tasks/tasks | 我的运输任务：接单、上报位置、去签收 | 司机端 |
+| 19 | pages/sign/sign | 交接签收：健康检查 + 拍照 + 手写签名 | 司机/客户端 |
+| 20 | pages/message/message | 消息通知：告警/运单/系统分类 | 四端共用 |
+| 21 | pages/mine/mine | 个人中心：未登录为深色头图 + 登录引导 + 我的订单入口 + 通用菜单，登录后按角色渲染统计与菜单 | 四端共用 |
+| 22 | pages/help/help | 帮助中心：折叠 FAQ | 四端共用 |
+| 23 | pages/about/about | 关于页：技术栈、算法与实现（DBSCAN / 卡尔曼滤波 / 规则引擎）、数据说明与已知局限 | 四端共用 |
 
 ## 六、目录结构
 
@@ -161,7 +162,7 @@ POST /auth/wxlogin { code, openid? }
 │   ├── env.js                       确定性环境序列生成器（49 点 / 24h）
 │   ├── eta.js  message.js  carrier.js
 │   └── user.js                      四个角色账号 + 员工档案 + openid 绑定关系
-└── pages/                           22 个页面
+└── pages/                           23 个页面
 ```
 
 ## 七、切换真实后端
@@ -210,30 +211,34 @@ POST /sign/submit            提交签收
 GET  /user/profile           当前登录用户信息
 ```
 
-### 后端表结构建议
+### 后端表结构（已落地，以 `sql/01_schema.sql` 为准）
+
+> 这一节原是前端阶段的「建议」，现已全部实现。早期版本建议单独建 `sys_staff` 存员工档案，
+> 后来按指导教师「表偏多」的意见把员工档案并进了 `sys_user`：档案与账号是 1:1，
+> 拆两张表只是多一次 join。字段名以建表脚本为准，接口返回结构见后端 README。
 
 ```sql
 -- 所有用户（客户 + 员工）统一在 sys_user
 sys_user(
   id, openid UNIQUE, unionid, nickname, avatar, phone,
-  role ENUM('OWNER','DRIVER','CS','ADMIN') DEFAULT 'OWNER',
-  status ENUM('ACTIVE','DISABLED') DEFAULT 'ACTIVE',
-  created_at, last_login_at
-)
+  role_code ENUM('OWNER','DRIVER','CS','ADMIN') DEFAULT 'OWNER',
+  status ENUM('ACTIVE','DISABLED','UNBOUND') DEFAULT 'ACTIVE',
+  created_at, last_login_at,
 
--- 员工档案：管理员后台录入，与 sys_user 一对一
-sys_staff(
-  id, user_id, work_no UNIQUE, bind_code, dept,
-  bound_at        -- 绑定后置空 bind_code，防止重复使用
+  -- 员工档案（原 sys_staff，并入主表）
+  work_no, bind_code, bind_status, bind_at, bind_openid, dept, plate_no,
+  -- 订阅消息额度（原 message_subscribe，并入主表）
+  sub_alarm_quota, sub_alarm_total, sub_alarm_banned,
+  sub_eta_quota, sub_eta_total, sub_eta_banned, sub_updated_at
 )
 ```
 
 关键实现点：
 
 1. **openid 只能服务端拿**：`https://api.weixin.qq.com/sns/jscode2session?appid=&secret=&js_code=&grant_type=authorization_code`，appsecret 绝不能出现在小程序端
-2. **绑定码一次性**：绑定成功后清空、24 小时过期、错 5 次锁定
-3. **角色不能只信前端**：JWT 里带 role，每个接口用 `@PreAuthorize("hasRole('DRIVER')")` 再校验一次
-4. **停用账号要拦**：`status = DISABLED` 时拒绝签发 token
+2. **绑定码用完即焚**：认领成功后 `bind_code` 置空；再有人拿同一个码来试，提示会区分「该工号已绑定其他微信」和「绑定码已失效」两种情况
+3. **角色不能只信前端**：token 里带 role，但拦截器每个请求回查一次主键，用库里的最新状态判定 —— 后台点「停用」后下一个请求就拦住，不用等 token 过期
+4. **停用账号要拦**：`status = DISABLED` 时拒绝签发 token；已签发的旧 token 在下一个请求被拦截器打回 401
 
 ## 八、实现说明与限制
 
