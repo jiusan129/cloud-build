@@ -28,13 +28,13 @@ pet-monitor/
 
 ## 二、启动
 
-本机数据库：MySQL 8.0.46，**端口 3308**，库名 `pet_transport`，账号 `root/265511`，
+本机数据库：MySQL 8.0.46，**端口 3308**，库名 `pet_transport`，账号 `root`（密码见本机 `application-local.yml`，不入库），
 数据目录 `C:\ProgramData\MySQL\MySQL Server 8.0\Data`。**16 张表 + 4 个只读视图**
 （v1.1 精简：删角色字典，员工档案/签收/订阅额度并入主表；v1.2 表不动，把重复的多表 join 收进
 `v_waybill_list` / `v_alarm_detail` / `v_eta_compare` / `v_admin_overview`），
 建表脚本见 `sql/01_schema.sql`，已有库只补视图用 `sql/04_views.sql`。
 
-> 早期验证用的 MySQL 8.4（`MySQL84` 服务、端口 3306、`root/123456`、数据目录
+> 早期验证用的 MySQL 8.4（`MySQL84` 服务、端口 3306、数据目录
 > `D:/dev/mysql-8.4.13-winx64/data`）里的同名库已整体迁到 3308，两边数据可对照，
 > 但**以后一律以 3308 为准**，不要再往 3306 写。
 
@@ -50,8 +50,8 @@ net start MySQL80
 # 1. 建库 + 灌演示数据（注意 utf8mb4，否则中文报 Data too long）
 #    01_schema.sql 只「库不存在就建」，表逐张 DROP 重建，不会删库；
 #    02_seed.sql 会 TRUNCATE 各表再灌种子，等于把演示现场重置一遍。
-mysql -h127.0.0.1 -P3308 -uroot -p265511 --default-character-set=utf8mb4 < sql/01_schema.sql
-mysql -h127.0.0.1 -P3308 -uroot -p265511 --default-character-set=utf8mb4 < sql/02_seed.sql
+mysql -h127.0.0.1 -P3308 -uroot -p --default-character-set=utf8mb4 < sql/01_schema.sql
+mysql -h127.0.0.1 -P3308 -uroot -p --default-character-set=utf8mb4 < sql/02_seed.sql
 
 # 2. 编译 + 跑算法单测
 mvn test
@@ -60,7 +60,8 @@ mvn test
 java -jar pet-server/target/pet-monitor-server.jar
 
 # 换库连接：用环境变量，不用改代码
-DB_HOST=127.0.0.1 DB_PORT=3308 DB_NAME=pet_transport DB_USER=root DB_PASSWORD=265511 \
+DB_HOST=127.0.0.1 DB_PORT=3308 DB_NAME=pet_transport DB_USER=root DB_PASSWORD=<你的库密码> \
+JWT_SECRET=<至少 32 字节的随机串> \
   java -jar pet-server/target/pet-monitor-server.jar
 ```
 

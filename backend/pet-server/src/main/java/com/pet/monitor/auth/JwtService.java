@@ -23,7 +23,13 @@ public class JwtService {
 
     public JwtService(JwtProperties props) {
         this.props = props;
-        this.key = new SecretKeySpec(props.getSecret().getBytes(StandardCharsets.UTF_8), "HmacSHA256");
+        String secret = props.getSecret();
+        if (secret == null || secret.getBytes(StandardCharsets.UTF_8).length < 32) {
+            throw new IllegalStateException(
+                    "JWT 密钥未配置或短于 32 字节。请设置环境变量 JWT_SECRET，"
+                            + "本机演示可改用 --spring.profiles.active=local（见 application-local.yml）");
+        }
+        this.key = new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
     }
 
     public String issue(LoginUser user) {

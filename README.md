@@ -4,10 +4,11 @@
 改造为宠物运输全程监控系统，并补齐后端与算法层。采用「仿真优先」路线：不接真实硬件，
 用数据生成器 + 公开轨迹数据集（T-Drive / GeoLife）支撑算法实验。
 
-> **安全提示**：`backend/pet-server/src/main/resources/application.yml` 里的数据库密码
-> `265511` 与 JWT 默认密钥是**本机演示凭据**，仅用于毕业设计演示环境，部署到任何真实环境前
-> 必须改为环境变量注入（配置已预留 `${DB_PASSWORD:...}` 形式，改掉默认值即可）。
-> 微信 AppSecret 未入库，走 `${WECHAT_SECRET:}` 环境变量。
+> **凭据说明**：仓库内**不含任何密码或密钥**。数据库密码、JWT 密钥、微信 AppSecret 一律走环境变量
+> （`DB_PASSWORD` / `JWT_SECRET` / `WECHAT_SECRET`），`application.yml` 里只留空默认值。
+> 本机演示把这些值写在 `backend/pet-server/src/main/resources/application-local.yml`，
+> 该文件已在 `.gitignore`；启动时加 `--spring.profiles.active=local` 即可。
+> 不配 `JWT_SECRET` 服务会直接启动失败并给出提示，不会用公开密钥签发令牌。
 
 ## 目录结构
 

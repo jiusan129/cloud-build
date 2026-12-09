@@ -1,3 +1,9 @@
+# 本机配置与凭据（不入库）
+application-local.yml
+application-local.yaml
+.env
+.env.local
+
 # 构建产物
 target/
 *.class
