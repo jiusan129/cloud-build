@@ -1,0 +1,104 @@
+<view class="page page-bottom" wx:if="{{alarm}}">
+  <!-- 级别横幅 -->
+  <view class="banner lv-{{alarm.level}}">
+    <view class="bn-hd">
+      <status-tag status="{{alarm.level}}" text="{{alarm.levelText}}"></status-tag>
+      <text class="bn-time">{{alarm.time}}</text>
+    </view>
+    <view class="bn-title">{{alarm.title}}</view>
+    <view class="bn-type">{{alarm.typeText}}</view>
+    <view class="bn-status">{{alarm.handled ? '已处理' : '待处理'}}</view>
+  </view>
+
+  <!-- 告警说明 -->
+  <view class="card">
+    <view class="card-hd"><text class="card-title">告警说明</text></view>
+    <view class="desc">{{alarm.desc}}</view>
+    <view class="cell mt16" bindtap="goWaybill">
+      <text class="cell-k">关联运单</text>
+      <text class="cell-v txt-primary">{{alarm.waybillNo}} · {{alarm.petName}} ›</text>
+    </view>
+  </view>
+
+  <!-- 触发规则 -->
+  <view class="card">
+    <view class="card-hd"><text class="card-title">触发规则</text></view>
+    <view class="cell"><text class="cell-k">规则名称</text><text class="cell-v">{{alarm.rule.name}}</text></view>
+    <view class="cell">
+      <text class="cell-k">判定条件</text>
+      <text class="cell-v">{{alarm.rule.expression}}</text>
+    </view>
+    <view class="cell"><text class="cell-k">阈值</text><text class="cell-v num">{{alarm.rule.threshold}}</text></view>
+    <view class="cell"><text class="cell-k">实测值</text><text class="cell-v num txt-danger bold">{{alarm.rule.actual}}</text></view>
+  </view>
+
+  <!-- 环境曲线片段 -->
+  <view class="card">
+    <view class="card-hd">
+      <text class="card-title">告警时段环境数据</text>
+      <text class="chart-unit">{{alarm.envSnippet.unit}}</text>
+    </view>
+    <view class="chart-box">
+      <view class="bars">
+        <view
+          wx:for="{{bars}}"
+          wx:key="index"
+          class="bar {{item.danger ? 'bar-danger' : ''}}"
+          style="height:{{item.h}}%"
+        ></view>
+      </view>
+    </view>
+    <view class="chart-x">
+      <text>{{bars[0].label}}</text>
+      <text>阈值 {{alarm.envSnippet.threshold}}{{alarm.envSnippet.unit}}</text>
+      <text>{{bars[bars.length - 1].label}}</text>
+    </view>
+    <view class="chart-note">
+      红色柱体为超出阈值的采样点，数据来源为车载传感器按 30 分钟周期上报。
+    </view>
+  </view>
+
+  <!-- 处理记录 -->
+  <view class="card">
+    <view class="card-hd"><text class="card-title">处理记录</text></view>
+    <view wx:if="{{alarm.handled}}">
+      <view class="cell"><text class="cell-k">处理人</text><text class="cell-v">{{alarm.handler}}</text></view>
+      <view class="cell"><text class="cell-k">处理时间</text><text class="cell-v">{{alarm.handleTime}}</text></view>
+      <view class="cell"><text class="cell-k">处理说明</text><text class="cell-v">{{alarm.handleNote}}</text></view>
+    </view>
+    <view wx:else class="pending-tip">该告警尚未处理，处理结果会同步记录到运单事件流。</view>
+  </view>
+
+  <!-- 处理建议 -->
+  <view class="card">
+    <view class="card-hd"><text class="card-title">处理建议</text></view>
+    <view class="sug">1. 第一时间联系承运司机核实现场情况；</view>
+    <view class="sug">2. 若温度持续超标，要求司机开启加强制冷或就近停靠；</view>
+    <view class="sug">3. 处理后在本页填写处理说明，形成闭环记录。</view>
+  </view>
+</view>
+
+<view class="footer-bar" wx:if="{{alarm && !alarm.handled && canHandle}}">
+  <view class="btn btn-primary" bindtap="openHandle">标记已处理</view>
+</view>
+
+<view class="footer-bar readonly-bar" wx:if="{{alarm && !alarm.handled && !canHandle}}">
+  <text class="readonly-tip">当前角色仅可查看，处理权限归客服 / 管理员</text>
+</view>
+
+<!-- 处理弹层 -->
+<view class="mask" wx:if="{{showHandle}}" bindtap="closeHandle"></view>
+<view class="sheet" wx:if="{{showHandle}}">
+  <view class="sheet-title">填写处理说明</view>
+  <textarea
+    class="form-textarea sheet-input"
+    placeholder="例如：已联系司机，制冷恢复正常，温度回落至 24℃"
+    value="{{note}}"
+    maxlength="200"
+    bindinput="onNoteInput"
+  ></textarea>
+  <view class="row mt24">
+    <view class="btn btn-line flex1 mr16" bindtap="closeHandle">取消</view>
+    <view class="btn btn-primary flex1" bindtap="submitHandle">提交</view>
+  </view>
+</view>

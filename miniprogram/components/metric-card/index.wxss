@@ -1,0 +1,33 @@
+.mc {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx 20rpx;
+  flex: 1;
+  border: 1rpx solid #EFF0F1;
+}
+.mc-warn { border-color: #FFE0B2; background: #FFFBF5; }
+.mc-danger { border-color: #FBC4C2; background: #FFF7F7; }
+.mc-label {
+  font-size: 24rpx;
+  color: #8F959E;
+  margin-bottom: 12rpx;
+}
+.mc-value {
+  display: flex;
+  align-items: baseline;
+}
+.mc-value .num {
+  font-size: 40rpx;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.mc-unit {
+  font-size: 22rpx;
+  color: #8F959E;
+  margin-left: 6rpx;
+}
+.mc-hint {
+  font-size: 20rpx;
+  color: #8F959E;
+  margin-top: 8rpx;
+}

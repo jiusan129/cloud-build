@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "交接签收",
+  "usingComponents": {
+    "status-tag": "/components/status-tag/index"
+  }
+}

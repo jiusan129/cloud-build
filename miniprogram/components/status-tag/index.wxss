@@ -1,0 +1,12 @@
+.st {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.st-sm {
+  padding: 2rpx 12rpx;
+  font-size: 20rpx;
+}

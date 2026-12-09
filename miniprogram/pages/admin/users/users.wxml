@@ -1,0 +1,394 @@
+<view class="page page-tab">
+  <!-- 视图切换 -->
+  <view class="seg">
+    <view class="seg-item {{mode === 'user' ? 'on' : ''}}" data-mode="user" bindtap="switchMode">账号列表</view>
+    <view class="seg-item {{mode === 'staff' ? 'on' : ''}}" data-mode="staff" bindtap="switchMode">员工绑定</view>
+  </view>
+
+  <view class="toolbar">
+    <text class="toolbar-tip">{{mode === 'user' ? '点击账号可编辑资料、重置密码' : '点击档案可修改部门、重置绑定码'}}</text>
+    <view class="add-btn" bindtap="openCreate">{{mode === 'user' ? '＋ 新增账号' : '＋ 录入员工'}}</view>
+  </view>
+
+  <block wx:if="{{mode === 'user'}}">
+  <!-- 搜索 -->
+  <view class="search">
+    <text class="search-ico">⌕</text>
+    <input
+      class="search-input"
+      value="{{keyword}}"
+      placeholder="搜索昵称 / 账号 / 手机号"
+      placeholder-class="ph"
+      bindinput="onKeyword"
+      bindconfirm="onSearch"
+    />
+  </view>
+
+  <!-- 角色筛选 -->
+  <view class="role-tabs">
+    <view
+      class="rt-item {{activeTab === item.key ? 'on' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="switchTab"
+    >
+      <text>{{item.label}}</text>
+      <text class="rt-num">{{counts[item.key] || 0}}</text>
+    </view>
+  </view>
+
+  <!-- 列表 -->
+  <view class="card">
+    <view class="empty" wx:if="{{inited && !list.length}}">没有匹配的账号</view>
+    <view class="u-item" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="editUser">
+      <view class="u-avatar" style="background:{{item.color}}">{{item.initial}}</view>
+      <view class="flex1">
+        <view class="u-line1">
+          <text class="u-name">{{item.nickname}}</text>
+          <text class="u-role" style="color:{{item.color}};background:{{item.bg}}">{{item.roleName}}</text>
+          <text class="u-status {{item.status === 'ACTIVE' ? 'ok' : 'off'}}">{{item.statusText}}</text>
+        </view>
+        <view class="u-line2">{{item.account || '微信登录'}} · {{item.phone}}</view>
+        <view class="u-line3">最后登录 {{item.lastLogin}}</view>
+      </view>
+      <view
+        class="u-op {{item.status === 'ACTIVE' ? 'op-off' : 'op-on'}}"
+        data-id="{{item.id}}"
+        data-name="{{item.nickname}}"
+        data-status="{{item.status}}"
+        catchtap="toggle"
+      >
+        {{item.status === 'ACTIVE' ? '停用' : '启用'}}
+      </view>
+    </view>
+  </view>
+
+  <view class="tip">停用后该账号将无法登录，历史数据保留</view>
+  </block>
+
+  <!-- 员工档案与微信绑定状态 -->
+  <block wx:else>
+    <view class="staff-hint">
+      以下是后台录入的员工档案。员工首次在小程序里微信授权后，用「工号 + 绑定码」完成绑定，之后该微信登录会自动进入对应工作台。
+    </view>
+    <view class="card">
+      <view class="empty" wx:if="{{inited && !staffList.length}}">暂无员工档案</view>
+      <view class="u-item" wx:for="{{staffList}}" wx:key="workNo" data-id="{{item.id}}" bindtap="editStaff">
+        <view class="u-avatar" style="background:{{item.color}}">{{item.initial}}</view>
+        <view class="flex1">
+          <view class="u-line1">
+            <text class="u-name">{{item.name}}</text>
+            <text class="u-role" style="color:{{item.color}};background:{{item.bg}}">{{item.roleName}}</text>
+          </view>
+          <view class="u-line2">工号 {{item.workNo}} · {{item.dept || '未分配部门'}}</view>
+          <view class="u-line3">{{item.phone}} · {{item.wxName}}{{item.bound ? '' : ' · 绑定码 ' + (item.bindCode || '—')}}</view>
+        </view>
+        <view class="u-op {{item.bound ? 'op-on' : 'op-off'}}">{{item.bound ? '已绑定' : '待绑定'}}</view>
+      </view>
+    </view>
+    <view class="tip">员工角色由管理员录入时确定，小程序端不能自行选择或切换</view>
+  </block>
+</view>
+
+<!-- 新增 / 编辑表单 -->
+<view class="mask" wx:if="{{formVisible}}" bindtap="closeForm"></view>
+<view class="sheet" wx:if="{{formVisible}}" catchtap="noop">
+  <view class="sheet-hd">
+    <text class="sheet-title">{{formTitle}}</text>
+    <text class="sheet-close" bindtap="closeForm">✕</text>
+  </view>
+
+  <scroll-view scroll-y class="sheet-body">
+    <!-- 账号表单 -->
+    <block wx:if="{{formKind === 'user'}}">
+      <view class="f-row">
+        <text class="f-label">角色</text>
+        <view class="chips">
+          <view
+            class="chip {{userForm.roleCode === item.key ? 'on' : ''}}"
+            wx:for="{{roleOptions}}"
+            wx:key="key"
+            data-group="userForm"
+            data-key="{{item.key}}"
+            bindtap="chooseRole"
+            >{{item.label}}</view
+          >
+        </view>
+      </view>
+
+      <view class="f-row">
+        <text class="f-label">昵称<text class="req">*</text></text>
+        <input
+          class="f-input"
+          value="{{userForm.nickname}}"
+          data-group="userForm"
+          data-field="nickname"
+          bindinput="onField"
+          placeholder="列表里显示的名字"
+          placeholder-class="ph"
+        />
+      </view>
+
+      <view class="f-row">
+        <text class="f-label">登录名<text class="req" wx:if="{{userForm.roleCode !== 'OWNER'}}">*</text></text>
+        <input
+          class="f-input"
+          value="{{userForm.account}}"
+          data-group="userForm"
+          data-field="account"
+          bindinput="onField"
+          placeholder="{{userForm.roleCode === 'OWNER' ? '可不填，客户端走微信登录' : '4-20 位字母、数字或下划线'}}"
+          placeholder-class="ph"
+        />
+      </view>
+
+      <view class="f-row">
+        <text class="f-label">{{formMode === 'create' ? '初始密码' : '登录密码'}}<text class="req" wx:if="{{formMode === 'create' && userForm.roleCode !== 'OWNER'}}">*</text></text>
+        <input
+          class="f-input"
+          value="{{userForm.password}}"
+          password="{{true}}"
+          data-group="userForm"
+          data-field="password"
+          bindinput="onField"
+          placeholder="{{formMode === 'create' ? (userForm.roleCode === 'OWNER' ? '选填，客户端走微信登录' : '6-20 位') : '留空表示不修改'}}"
+          placeholder-class="ph"
+        />
+      </view>
+
+      <view class="f-row">
+        <text class="f-label">真实姓名</text>
+        <input
+          class="f-input"
+          value="{{userForm.realName}}"
+          data-group="userForm"
+          data-field="realName"
+          bindinput="onField"
+          placeholder="选填"
+          placeholder-class="ph"
+        />
+      </view>
+
+      <view class="f-row">
+        <text class="f-label">手机号</text>
+        <input
+          class="f-input"
+          value="{{userForm.phone}}"
+          type="number"
+          maxlength="11"
+          data-group="userForm"
+          data-field="phone"
+          bindinput="onField"
+          placeholder="{{phoneHint}}"
+          placeholder-class="ph"
+        />
+      </view>
+
+      <block wx:if="{{userForm.roleCode === 'DRIVER'}}">
+        <view class="f-row">
+          <text class="f-label">工号</text>
+          <input
+            class="f-input"
+            value="{{userForm.workNo}}"
+            data-group="userForm"
+            data-field="workNo"
+            bindinput="onField"
+            placeholder="如 DRV-0231"
+            placeholder-class="ph"
+          />
+        </view>
+        <view class="f-row">
+          <text class="f-label">所属车队</text>
+          <input
+            class="f-input"
+            value="{{userForm.dept}}"
+            data-group="userForm"
+            data-field="dept"
+            bindinput="onField"
+            placeholder="如 京冀干线运输组"
+            placeholder-class="ph"
+          />
+        </view>
+        <view class="f-row">
+          <text class="f-label">车牌号</text>
+          <input
+            class="f-input"
+            value="{{userForm.plateNo}}"
+            data-group="userForm"
+            data-field="plateNo"
+            bindinput="onField"
+            placeholder="如 京A·D1234"
+            placeholder-class="ph"
+          />
+        </view>
+        <view class="f-row">
+          <text class="f-label">车型</text>
+          <input
+            class="f-input"
+            value="{{userForm.vehicleModel}}"
+            data-group="userForm"
+            data-field="vehicleModel"
+            bindinput="onField"
+            placeholder="如 江淮骏铃 V6 冷藏车"
+            placeholder-class="ph"
+          />
+        </view>
+        <view class="f-row">
+          <text class="f-label">温区</text>
+          <input
+            class="f-input"
+            value="{{userForm.tempControl}}"
+            data-group="userForm"
+            data-field="tempControl"
+            bindinput="onField"
+            placeholder="如 10~28℃ 恒温"
+            placeholder-class="ph"
+          />
+        </view>
+      </block>
+
+      <block wx:if="{{userForm.roleCode === 'CS' || userForm.roleCode === 'ADMIN'}}">
+        <view class="f-row">
+          <text class="f-label">工号</text>
+          <input
+            class="f-input"
+            value="{{userForm.workNo}}"
+            data-group="userForm"
+            data-field="workNo"
+            bindinput="onField"
+            placeholder="如 CS-008 / ADM-001"
+            placeholder-class="ph"
+          />
+        </view>
+        <view class="f-row">
+          <text class="f-label">部门</text>
+          <input
+            class="f-input"
+            value="{{userForm.dept}}"
+            data-group="userForm"
+            data-field="dept"
+            bindinput="onField"
+            placeholder="如 客户服务中心 · 一线"
+            placeholder-class="ph"
+          />
+        </view>
+      </block>
+
+      <view class="f-row" wx:if="{{userForm.roleCode === 'OWNER'}}">
+        <text class="f-label">会员等级</text>
+        <input
+          class="f-input"
+          value="{{userForm.memberLevel}}"
+          data-group="userForm"
+          data-field="memberLevel"
+          bindinput="onField"
+          placeholder="如 GOLD / SILVER，选填"
+          placeholder-class="ph"
+        />
+      </view>
+
+      <view class="f-row" wx:if="{{formMode === 'edit'}}">
+        <text class="f-label">账号状态</text>
+        <view class="chips">
+          <view class="chip {{userForm.status === 'ACTIVE' ? 'on' : ''}}" data-key="ACTIVE" bindtap="chooseStatus">正常</view>
+          <view class="chip {{userForm.status === 'DISABLED' ? 'on danger' : ''}}" data-key="DISABLED" bindtap="chooseStatus">停用</view>
+        </view>
+      </view>
+
+      <view class="f-note">
+        {{userForm.roleCode === 'OWNER' ? '客户端账号一般由客人微信授权后自动建立；手动新增用于后台补录或人工客服代下单。' : '员工账号可密码登录后台；若同时需要微信端工作台，请到「员工绑定」录入工号与绑定码。'}}
+      </view>
+    </block>
+
+    <!-- 员工表单 -->
+    <block wx:else>
+      <view class="f-row">
+        <text class="f-label">工号<text class="req">*</text></text>
+        <input
+          class="f-input"
+          value="{{staffForm.workNo}}"
+          data-group="staffForm"
+          data-field="workNo"
+          bindinput="onField"
+          placeholder="如 DRV-0235 / CS-010"
+          placeholder-class="ph"
+        />
+      </view>
+      <view class="f-row">
+        <text class="f-label">姓名<text class="req">*</text></text>
+        <input
+          class="f-input"
+          value="{{staffForm.realName}}"
+          data-group="staffForm"
+          data-field="realName"
+          bindinput="onField"
+          placeholder="与工牌一致"
+          placeholder-class="ph"
+        />
+      </view>
+      <view class="f-row">
+        <text class="f-label">角色</text>
+        <view class="chips">
+          <view
+            class="chip {{staffForm.roleCode === item.key ? 'on' : ''}}"
+            wx:for="{{staffRoleOptions}}"
+            wx:key="key"
+            data-group="staffForm"
+            data-key="{{item.key}}"
+            bindtap="chooseRole"
+            >{{item.label}}</view
+          >
+        </view>
+      </view>
+      <view class="f-row">
+        <text class="f-label">部门</text>
+        <input
+          class="f-input"
+          value="{{staffForm.dept}}"
+          data-group="staffForm"
+          data-field="dept"
+          bindinput="onField"
+          placeholder="如 京冀干线运输组"
+          placeholder-class="ph"
+        />
+      </view>
+      <view class="f-row">
+        <text class="f-label">绑定码</text>
+        <input
+          class="f-input"
+          value="{{staffForm.bindCode}}"
+          type="number"
+          maxlength="6"
+          data-group="staffForm"
+          data-field="bindCode"
+          bindinput="onField"
+          placeholder="{{bindCodeHint}}"
+          placeholder-class="ph"
+        />
+      </view>
+      <view class="f-row">
+        <text class="f-label">备注</text>
+        <input
+          class="f-input"
+          value="{{staffForm.remark}}"
+          data-group="staffForm"
+          data-field="remark"
+          bindinput="onField"
+          placeholder="选填"
+          placeholder-class="ph"
+        />
+      </view>
+      <view class="f-note">
+        录入只建档案、不建账号：员工用微信首次授权后输入「工号 + 绑定码」认领，系统才生成对应账号，避免出现一堆没人登录的空账号。
+      </view>
+    </block>
+  </scroll-view>
+
+  <view class="sheet-ft">
+    <view class="btn ghost" bindtap="closeForm">取消</view>
+    <view class="btn primary" bindtap="submit">{{formMode === 'create' ? '创建' : '保存'}}</view>
+  </view>
+</view>
+
+<role-tabbar />

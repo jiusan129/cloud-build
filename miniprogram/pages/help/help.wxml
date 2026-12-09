@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="hd">
+    <view class="hd-title">常见问题</view>
+    <view class="hd-desc">使用过程中遇到问题，先看这里</view>
+  </view>
+
+  <view class="card faq" wx:for="{{faqs}}" wx:key="index" data-index="{{index}}" bindtap="toggle">
+    <view class="faq-q">
+      <text class="faq-idx">{{index + 1}}</text>
+      <text class="flex1">{{item.q}}</text>
+      <text class="faq-arrow {{item.open ? 'faq-arrow-on' : ''}}">›</text>
+    </view>
+    <view class="faq-a" wx:if="{{item.open}}">{{item.a}}</view>
+  </view>
+
+  <view class="card contact">
+    <view class="card-hd"><text class="card-title">还是没解决？</text></view>
+    <view class="contact-item">客服电话：400-000-0000（工作日 9:00-18:00）</view>
+    <view class="contact-item">邮箱：support@petlogistics.example.com</view>
+    <view class="contact-tip">本项目为毕业设计演示系统，以上联系方式为占位信息。</view>
+  </view>
+</view>

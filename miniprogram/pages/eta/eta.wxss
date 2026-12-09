@@ -1,0 +1,78 @@
+.intro {
+  background: linear-gradient(135deg, #4E8EF7 0%, #3370FF 100%);
+  border-radius: 20rpx;
+  padding: 32rpx 28rpx;
+  color: #fff;
+  margin-bottom: 24rpx;
+}
+.intro-title { font-size: 34rpx; font-weight: 600; }
+.intro-desc { font-size: 24rpx; opacity: 0.88; line-height: 1.7; margin-top: 12rpx; }
+.intro-waybill {
+  display: inline-block;
+  margin-top: 20rpx;
+  font-size: 22rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.model { border: 1rpx solid #EFF0F1; }
+.model-best { border-color: #2BA471; background: #F7FCFA; }
+.md-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.md-name { font-size: 30rpx; font-weight: 600; }
+.md-best {
+  font-size: 20rpx;
+  color: #2BA471;
+  background: #E7F5EF;
+  padding: 3rpx 12rpx;
+  border-radius: 6rpx;
+  margin-left: 12rpx;
+}
+.md-eta { font-size: 26rpx; color: #3370FF; font-weight: 600; }
+
+.md-metrics { display: flex; margin: 24rpx 0 16rpx; }
+.md-m { flex: 1; display: flex; flex-direction: column; }
+.md-v { font-size: 34rpx; font-weight: 600; color: #1F2329; }
+.md-k { font-size: 20rpx; color: #8F959E; margin-top: 4rpx; }
+
+.mae-bar {
+  height: 8rpx;
+  background: #EFF0F1;
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+.mae-in {
+  height: 100%;
+  background: #C9CDD3;
+  border-radius: 4rpx;
+}
+.mae-in-best { background: #2BA471; }
+
+.md-desc { font-size: 22rpx; color: #8F959E; margin-top: 14rpx; line-height: 1.6; }
+
+.fusion {
+  background: linear-gradient(135deg, #2BA471 0%, #1E8F60 100%);
+  color: #fff;
+}
+.fu-hd { display: flex; align-items: center; justify-content: space-between; }
+.fu-title { font-size: 28rpx; font-weight: 600; }
+.fu-tag {
+  font-size: 20rpx;
+  background: rgba(255, 255, 255, 0.25);
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+}
+.fu-eta { font-size: 44rpx; font-weight: 600; margin-top: 16rpx; }
+.fu-remain { font-size: 24rpx; opacity: 0.9; margin-top: 6rpx; }
+.fu-note { font-size: 22rpx; opacity: 0.82; margin-top: 16rpx; line-height: 1.6; }
+
+.note-item { margin-bottom: 18rpx; }
+.note-k { font-size: 26rpx; font-weight: 600; display: block; }
+.note-v { font-size: 24rpx; color: #646A73; line-height: 1.7; }
+
+.limit { background: #FFFDF7; border: 1rpx solid #FFE8B8; }
+.limit-item { font-size: 24rpx; color: #8A6D3B; line-height: 1.9; }

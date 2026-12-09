@@ -1,0 +1,28 @@
+{
+ "generator": "gen.py v2",
+ "seed": 20261129,
+ "configSha256": "c6d4c78f02888546fd56f99c5aa91317cf8a824edb3c4cf7f439f4677e1db3e8",
+ "configFile": "config.json",
+ "python": "3.15.2",
+ "platform": "Windows-11-10.0.26100-SP0",
+ "generatedAt": "2026-12-07 20:35:28",
+ "note": "generatedAt 仅记录生成时刻，不参与比对；复现以 seed + configSha256 + 各文件 sha256 为准",
+ "files": {
+  "points.csv": {
+   "sha256": "ba5a297849ff8505404020c761816d2f6b74321af5ddee711921abdb16b17fca",
+   "bytes": 69464
+  },
+  "trip_PT202610240003.json": {
+   "sha256": "331654129f8f4097498edd0b5a457fc871cc49ae253ef869e36de88589f1d7d6",
+   "bytes": 57963
+  },
+  "trip_PT202610250002.json": {
+   "sha256": "af867dcad9483d994871fe6e3fa904afce6fa0ca714d26494b136a164a1f9ac5",
+   "bytes": 73514
+  },
+  "trip_PT202610260001.json": {
+   "sha256": "a344c3dd9b8b7d4d22064bfd9c581ceb4add2c23f3155a3c787c7b00f2e53be0",
+   "bytes": 64739
+  }
+ }
+}

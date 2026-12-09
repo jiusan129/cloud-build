@@ -1,0 +1,105 @@
+.banner {
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  color: #fff;
+  position: relative;
+}
+.lv-CRITICAL { background: linear-gradient(135deg, #F54A45 0%, #D9302B 100%); }
+.lv-WARNING { background: linear-gradient(135deg, #FF9F43 0%, #F57C00 100%); }
+.lv-INFO { background: linear-gradient(135deg, #4E8EF7 0%, #3370FF 100%); }
+
+.bn-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+.bn-time { font-size: 22rpx; opacity: 0.88; }
+.bn-title { font-size: 34rpx; font-weight: 600; line-height: 1.4; }
+.bn-type { font-size: 24rpx; opacity: 0.88; margin-top: 8rpx; }
+.bn-status {
+  position: absolute;
+  right: 28rpx;
+  bottom: 28rpx;
+  font-size: 22rpx;
+  padding: 6rpx 18rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.desc { font-size: 26rpx; color: #646A73; line-height: 1.8; }
+
+.chart-unit { font-size: 22rpx; color: #8F959E; }
+.chart-box {
+  height: 220rpx;
+  background: #FAFBFC;
+  border-radius: 12rpx;
+  padding: 16rpx 12rpx;
+  box-sizing: border-box;
+}
+.bars {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+}
+.bar {
+  flex: 1;
+  margin: 0 2rpx;
+  background: #7FD0AC;
+  border-radius: 3rpx 3rpx 0 0;
+  min-height: 6rpx;
+}
+.bar-danger { background: #F54A45; }
+
+.chart-x {
+  display: flex;
+  justify-content: space-between;
+  font-size: 20rpx;
+  color: #8F959E;
+  margin-top: 10rpx;
+}
+.chart-note { font-size: 22rpx; color: #8F959E; margin-top: 12rpx; line-height: 1.6; }
+
+.pending-tip {
+  font-size: 26rpx;
+  color: #FF8800;
+  background: #FFF7EC;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  line-height: 1.6;
+}
+
+.sug { font-size: 26rpx; color: #646A73; line-height: 1.9; }
+
+/* 处理弹层 */
+.mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 20;
+}
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 32rpx 28rpx calc(32rpx + env(safe-area-inset-bottom));
+  z-index: 21;
+}
+.sheet-title { font-size: 32rpx; font-weight: 600; margin-bottom: 16rpx; }
+.sheet-input {
+  background: #F5F6F8;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  min-height: 180rpx;
+  box-sizing: border-box;
+}
+
+.readonly-bar { display: flex; align-items: center; justify-content: center; }
+.readonly-tip { font-size: 24rpx; color: #8F959E; }

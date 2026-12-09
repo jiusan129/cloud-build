@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "我的运输任务",
+  "navigationBarBackgroundColor": "#3370FF",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "status-tag": "/components/status-tag/index",
+    "empty-state": "/components/empty-state/index",
+    "role-tabbar": "/components/role-tabbar/role-tabbar"
+  }
+}

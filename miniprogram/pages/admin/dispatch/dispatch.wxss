@@ -1,0 +1,170 @@
+/* 派单中心：卡片沿用全局 .card，这里只补运单特有的排版与弹层 */
+
+.wb {
+  padding: 24rpx;
+}
+.wb-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #EFF0F1;
+}
+.wb-no {
+  font-size: 24rpx;
+  color: #646A73;
+  letter-spacing: 0.5rpx;
+}
+.wb-wait {
+  font-size: 22rpx;
+  color: #FF8800;
+}
+
+.wb-pet {
+  display: flex;
+  align-items: baseline;
+  margin-top: 18rpx;
+}
+.wb-pet-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1F2329;
+}
+.wb-pet-breed {
+  font-size: 22rpx;
+  color: #8F959E;
+  margin-left: 12rpx;
+}
+.wb-owner {
+  font-size: 22rpx;
+  color: #8F959E;
+  margin-left: auto;
+}
+
+.wb-route {
+  display: flex;
+  align-items: center;
+  margin-top: 12rpx;
+  font-size: 28rpx;
+  color: #1F2329;
+}
+.wb-arrow {
+  color: #B7BBC0;
+  margin: 0 14rpx;
+}
+
+.wb-meta {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #8F959E;
+}
+.wb-meta text {
+  margin-right: 20rpx;
+}
+
+.wb-driver {
+  margin-top: 14rpx;
+  padding: 12rpx 18rpx;
+  border-radius: 10rpx;
+  background: #F3F0FF;
+  color: #6C5CE7;
+  font-size: 24rpx;
+}
+
+.wb-ft {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #EFF0F1;
+}
+/* 详情按钮靠左，派单按钮靠右，两个按钮之间自然留白 */
+.wb-ft .btn-ghost {
+  margin-right: auto;
+}
+.wb-ft .btn + .btn {
+  margin-left: 16rpx;
+}
+
+/* ---------------- 司机选择弹层 ---------------- */
+.mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.42);
+  z-index: 130;
+}
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 131;
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  /* 抬到 role-tabbar（120）之上，否则底部按钮会被导航栏压住 */
+}
+.sheet-hd {
+  padding: 28rpx 28rpx 16rpx;
+  border-bottom: 1rpx solid #EFF0F1;
+}
+.sheet-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1F2329;
+}
+.sheet-sub {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8F959E;
+}
+.sheet-body {
+  max-height: 56vh;
+  padding: 8rpx 0;
+}
+.sheet-ft {
+  display: flex;
+  padding: 16rpx 28rpx 8rpx;
+  border-top: 1rpx solid #EFF0F1;
+}
+.sheet-ft .btn + .btn {
+  margin-left: 20rpx;
+}
+
+.drv {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 28rpx;
+  border-bottom: 1rpx solid #F5F6F8;
+}
+.drv-on {
+  background: #F8F6FF;
+}
+.drv-name {
+  font-size: 28rpx;
+  color: #1F2329;
+}
+.drv-meta {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #8F959E;
+}
+.drv-tick {
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  border: 2rpx solid #D6D9DD;
+  flex-shrink: 0;
+}
+.drv-tick.on {
+  border-color: #8B7CF6;
+  background: #8B7CF6;
+  box-shadow: inset 0 0 0 6rpx #fff;
+}

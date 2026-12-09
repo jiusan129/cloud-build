@@ -1,0 +1,86 @@
+<view class="page">
+  <!-- 说明 -->
+  <view class="intro">
+    <view class="intro-title">预计到达时间模型对比</view>
+    <view class="intro-desc">
+      同一运单分别用三种模型预测到达时间，用于毕业设计算法实验的横向对比。
+      剩余里程 {{result.remainDistanceKm}} km。
+    </view>
+    <view class="intro-waybill" bindtap="goWaybill" wx:if="{{result}}">
+      运单 {{result.waybillNo}} ›
+    </view>
+  </view>
+
+  <!-- 模型卡片 -->
+  <view
+    class="card model {{bestKey === item.key ? 'model-best' : ''}}"
+    wx:for="{{models}}"
+    wx:key="key"
+  >
+    <view class="md-hd">
+      <view class="row">
+        <text class="md-name">{{item.name}}</text>
+        <text class="md-best" wx:if="{{bestKey === item.key}}">历史误差最低</text>
+      </view>
+      <text class="md-eta">{{item.eta}}</text>
+    </view>
+
+    <view class="md-metrics">
+      <view class="md-m">
+        <text class="md-v num">{{item.remainMin}}</text>
+        <text class="md-k">剩余分钟</text>
+      </view>
+      <view class="md-m">
+        <text class="md-v num">{{item.maeMin}}</text>
+        <text class="md-k">MAE（分钟）</text>
+      </view>
+      <view class="md-m">
+        <text class="md-v num">{{item.confPercent}}%</text>
+        <text class="md-k">置信度</text>
+      </view>
+    </view>
+
+    <view class="mae-bar">
+      <view class="mae-in {{bestKey === item.key ? 'mae-in-best' : ''}}" style="width:{{item.maeWidth}}%"></view>
+    </view>
+
+    <view class="md-desc">{{item.desc}}</view>
+  </view>
+
+  <!-- 融合结果 -->
+  <view class="card fusion" wx:if="{{result.fusion}}">
+    <view class="fu-hd">
+      <text class="fu-title">融合预测结果</text>
+      <text class="fu-tag">综合</text>
+    </view>
+    <view class="fu-eta">{{result.fusion.eta}}</view>
+    <view class="fu-remain">剩余约 {{result.fusion.remainMin}} 分钟</view>
+    <view class="fu-note">{{result.fusion.note}}</view>
+  </view>
+
+  <!-- 算法说明 -->
+  <view class="card">
+    <view class="card-hd"><text class="card-title">模型说明</text></view>
+    <view class="note-item">
+      <text class="note-k">线性外推</text>
+      <text class="note-v">实现最简单，速度波动大时误差明显，适合路段稳定场景。</text>
+    </view>
+    <view class="note-item">
+      <text class="note-k">历史均值</text>
+      <text class="note-v">取同线路已签收运单的实测均速，按剩余里程折算；这条线路没跑过时退回承诺时长。</text>
+    </view>
+    <view class="note-item">
+      <text class="note-k">卡尔曼滤波</text>
+      <text class="note-v">以车速为状态量做一维递推，抑制 GPS 测速抖动，对刚起步的提速段更稳。</text>
+    </view>
+  </view>
+
+  <!-- 局限性（如实写，数字都能在 dataset/eta_backtest 复算） -->
+  <view class="card limit">
+    <view class="card-hd"><text class="card-title">局限性说明</text></view>
+    <view class="limit-item">1. 误差指标来自两张仿真运单、52 个评估步，样本量小，只能算演示；换真实 GPS 数据后同一套程序可直接复算。</view>
+    <view class="limit-item">2. 仿真遥测把 3 分钟采样压缩成几秒，时间轴与里程不同步，所以线上预测值的误差远大于离线回测，此处只展示离线口径。</view>
+    <view class="limit-item">3. 各模型最优与否会随运单翻转（运单 1 上历史均值 MAE 2.35 最好、运单 6 上 8.08 最差），"误差最低"只是这两张单上的统计，不代表这一单。</view>
+    <view class="limit-item">4. 融合权重 0.2 / 0.5 / 0.3 是离线对比后的折中值；用另一张单拟合出的权重在目标单上反而更差，所以没有做在线自适应。</view>
+  </view>
+</view>

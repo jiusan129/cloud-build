@@ -1,0 +1,100 @@
+<view class="page page-bottom">
+  <view
+    class="card pet"
+    wx:for="{{pets}}"
+    wx:key="id"
+    data-pet="{{item}}"
+    bindtap="openEdit"
+  >
+    <view class="pet-avatar" style="background:{{item.color}}">{{item.name[0]}}</view>
+    <view class="flex1">
+      <view class="row between">
+        <view>
+          <text class="pet-name">{{item.name}}</text>
+          <text class="pet-tag">{{item.species}} · {{item.gender}}</text>
+        </view>
+        <text class="pet-del" catchtap="remove" data-pet="{{item}}">删除</text>
+      </view>
+      <view class="pet-meta">{{item.breed}} · {{item.weight}}kg · {{item.ageMonth}}月龄</view>
+      <view class="pet-row">
+        <text class="vaccine {{item.vaccinated ? 'vaccine-on' : ''}}">{{item.vaccinated ? '已接种疫苗' : '未接种疫苗'}}</text>
+      </view>
+      <view class="pet-habit" wx:if="{{item.habit}}">备注：{{item.habit}}</view>
+    </view>
+  </view>
+
+  <empty-state
+    wx:if="{{inited && pets.length === 0}}"
+    text="还没有宠物档案"
+    desc="添加后下单时可直接选择，无需重复填写"
+    actionText="添加宠物"
+    bind:action="openAdd"
+  ></empty-state>
+</view>
+
+<view class="footer-bar">
+  <view class="btn btn-primary" bindtap="openAdd">+ 添加宠物</view>
+</view>
+
+<!-- 表单弹层 -->
+<view class="mask" wx:if="{{showForm}}" bindtap="closeForm"></view>
+<view class="sheet" wx:if="{{showForm}}">
+  <view class="sheet-hd">
+    <text class="sheet-title">{{form.id ? '编辑宠物' : '添加宠物'}}</text>
+    <text class="sheet-close" bindtap="closeForm">✕</text>
+  </view>
+
+  <view class="form-item">
+    <text class="form-label">昵称</text>
+    <input class="form-input" value="{{form.name}}" data-field="name" bindinput="onFormInput" placeholder="如 布丁" />
+  </view>
+  <view class="form-item">
+    <text class="form-label">物种</text>
+    <picker class="form-picker" range="{{speciesOptions}}" value="{{speciesIndex}}" bindchange="onSpeciesChange">
+      <text>{{speciesOptions[speciesIndex]}}</text>
+      <text class="arrow">›</text>
+    </picker>
+  </view>
+  <view class="form-item">
+    <text class="form-label">品种</text>
+    <input class="form-input" value="{{form.breed}}" data-field="breed" bindinput="onFormInput" placeholder="如 布偶猫" />
+  </view>
+  <view class="form-item">
+    <text class="form-label">性别</text>
+    <picker class="form-picker" range="{{genderOptions}}" value="{{genderIndex}}" bindchange="onGenderChange">
+      <text>{{genderOptions[genderIndex]}}</text>
+      <text class="arrow">›</text>
+    </picker>
+  </view>
+  <view class="form-item">
+    <text class="form-label">月龄</text>
+    <input class="form-input" type="number" value="{{form.ageMonth}}" data-field="ageMonth" bindinput="onFormInput" placeholder="如 26" />
+  </view>
+  <view class="form-item">
+    <text class="form-label">体重(kg)</text>
+    <input class="form-input" type="digit" value="{{form.weight}}" data-field="weight" bindinput="onFormInput" placeholder="如 4.2" />
+  </view>
+  <view class="form-item">
+    <text class="form-label">疫苗接种</text>
+    <view class="form-picker" bindtap="toggleVaccinated">
+      <text class="{{form.vaccinated ? 'txt-primary' : 'txt-sub'}}">{{form.vaccinated ? '已接种' : '未接种'}}</text>
+      <view class="switch {{form.vaccinated ? 'switch-on' : ''}}"><view class="switch-dot"></view></view>
+    </view>
+  </view>
+  <view class="form-item form-item-col">
+    <text class="form-label">特殊习性</text>
+    <textarea
+      class="form-textarea"
+      value="{{form.habit}}"
+      data-field="habit"
+      bindinput="onFormInput"
+      placeholder="如 怕生、晕车、需要控制进食量"
+      maxlength="100"
+    ></textarea>
+  </view>
+
+  <view class="row mt24">
+    <view class="btn btn-line flex1 mr16" bindtap="closeForm">取消</view>
+    <view class="btn btn-primary flex1" bindtap="save">保存</view>
+  </view>
+</view>

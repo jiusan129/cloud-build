@@ -1,0 +1,254 @@
+.login {
+  min-height: 100vh;
+  background: #F5F6F8;
+  padding-bottom: calc(48rpx + env(safe-area-inset-bottom));
+}
+
+/* 顶部品牌区 */
+.hd {
+  position: relative;
+  padding: calc(190rpx + env(safe-area-inset-top)) 48rpx 130rpx;
+  border-radius: 0 0 48rpx 48rpx;
+  overflow: hidden;
+  background: linear-gradient(160deg, #2BA471 0%, #1E7A54 100%);
+}
+.hd-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+}
+.hd-circle.c1 {
+  width: 320rpx;
+  height: 320rpx;
+  right: -90rpx;
+  top: -110rpx;
+}
+.hd-circle.c2 {
+  width: 180rpx;
+  height: 180rpx;
+  left: -60rpx;
+  bottom: -70rpx;
+}
+.hd-inner {
+  position: relative;
+  z-index: 2;
+}
+.brand {
+  font-size: 46rpx;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 2rpx;
+}
+.brand-sub {
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 2rpx;
+}
+.brand-tag {
+  display: inline-block;
+  margin-top: 28rpx;
+  padding: 8rpx 22rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 22rpx;
+  color: #fff;
+}
+
+/* 返回 */
+.nav-back {
+  position: fixed;
+  left: 24rpx;
+  top: calc(56rpx + env(safe-area-inset-top));
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 40rpx;
+  line-height: 60rpx;
+  text-align: center;
+  z-index: 10;
+}
+
+/* 授权卡 */
+.auth-card {
+  position: relative;
+  z-index: 3;
+  margin: -70rpx 32rpx 0;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 36rpx 32rpx 32rpx;
+  box-shadow: 0 8rpx 30rpx rgba(23, 33, 45, 0.08);
+}
+.auth-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+.wx-badge {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 24rpx;
+  background: #E7F5EF;
+  color: #2BA471;
+  font-size: 34rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+.auth-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1F2329;
+}
+.auth-desc {
+  font-size: 22rpx;
+  color: #8F959E;
+  margin-top: 6rpx;
+}
+.wx-btn {
+  height: 92rpx;
+  border-radius: 46rpx;
+  background: #2BA471;
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 20rpx rgba(43, 164, 113, 0.28);
+}
+.wx-btn-loading {
+  opacity: 0.7;
+}
+.auth-note {
+  margin-top: 22rpx;
+  font-size: 22rpx;
+  color: #8F959E;
+  line-height: 1.6;
+  text-align: center;
+}
+.err {
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: #F54A45;
+  text-align: center;
+}
+
+/* 员工通道 */
+.staff-card {
+  display: flex;
+  align-items: center;
+  margin: 24rpx 32rpx 0;
+  padding: 26rpx 28rpx;
+}
+.staff-ic {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 20rpx;
+  background: #EAF1FF;
+  color: #3370FF;
+  font-size: 28rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+.staff-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1F2329;
+}
+.staff-desc {
+  font-size: 22rpx;
+  color: #8F959E;
+  margin-top: 6rpx;
+  line-height: 1.4;
+}
+.staff-btn {
+  flex-shrink: 0;
+  font-size: 24rpx;
+  color: #3370FF;
+  margin-left: 16rpx;
+}
+
+/* 演示区 */
+.demo {
+  margin: 34rpx 32rpx 0;
+}
+.demo-hd {
+  padding: 0 4rpx 14rpx;
+}
+.demo-title {
+  font-size: 24rpx;
+  color: #646A73;
+  font-weight: 500;
+}
+.demo-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+.demo-item {
+  width: calc(50% - 10rpx);
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 18rpx;
+  padding: 22rpx 20rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.demo-item:nth-child(odd) {
+  margin-right: 20rpx;
+}
+.demo-ic {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 14rpx;
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14rpx;
+}
+.demo-name {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #1F2329;
+}
+.demo-alias {
+  font-size: 21rpx;
+  color: #8F959E;
+  margin-top: 4rpx;
+}
+.demo-note {
+  font-size: 20rpx;
+  color: #A8AEB6;
+  line-height: 1.6;
+  padding: 0 4rpx;
+}
+
+.skip {
+  text-align: center;
+  font-size: 26rpx;
+  color: #646A73;
+  margin-top: 36rpx;
+  padding: 16rpx;
+}
+.foot {
+  text-align: center;
+  font-size: 20rpx;
+  color: #B4B9C0;
+  margin-top: 8rpx;
+  padding: 0 48rpx;
+  line-height: 1.6;
+}

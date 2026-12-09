@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "司机工作台",
+  "navigationBarBackgroundColor": "#3370FF",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "role-tabbar": "/components/role-tabbar/role-tabbar"
+  }
+}

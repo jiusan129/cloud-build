@@ -1,0 +1,61 @@
+<view class="page">
+  <!-- 说明 -->
+  <view class="note">
+    <view class="note-title">绑定工作身份</view>
+    <view class="note-desc">
+      管理员已在后台录入你的员工档案。首次使用请输入工号与绑定码，把当前微信与你的工作身份绑定，之后微信授权登录会自动进入对应工作台。
+    </view>
+  </view>
+
+  <!-- 表单 -->
+  <view class="card">
+    <view class="field">
+      <text class="field-k">工号</text>
+      <input
+        class="field-i"
+        value="{{workNo}}"
+        placeholder="如 DRV-0231"
+        placeholder-class="ph"
+        bindinput="onWorkNo"
+      />
+    </view>
+    <view class="field field-last">
+      <text class="field-k">绑定码</text>
+      <input
+        class="field-i"
+        value="{{bindCode}}"
+        type="number"
+        maxlength="6"
+        placeholder="后台录入时生成的 6 位码"
+        placeholder-class="ph"
+        bindinput="onCode"
+      />
+    </view>
+  </view>
+
+  <view class="err" wx:if="{{errMsg}}">{{errMsg}}</view>
+
+  <view class="btn btn-primary submit {{submitting ? 'submit-off' : ''}}" bindtap="submit">
+    {{submitting ? '绑定中…' : '绑定并进入工作台'}}
+  </view>
+
+  <view class="tip">绑定后角色由后台决定，小程序端不可自行选择</view>
+
+  <!-- 演示样例：dev 下这些工号在真库里也存在，但当前微信已绑定货主，绑定会被拦 -->
+  <view class="demo" wx:if="{{showDemo}}">
+    <view class="demo-title">演示可选工号</view>
+    <view
+      class="demo-item"
+      wx:for="{{samples}}"
+      wx:key="workNo"
+      data-index="{{index}}"
+      bindtap="fill"
+    >
+      <view class="demo-left">
+        <view class="demo-name">{{item.name}} · {{item.role}}</view>
+        <view class="demo-no">工号 {{item.workNo}} · 绑定码 {{item.code}}</view>
+      </view>
+      <text class="demo-fill">填入</text>
+    </view>
+  </view>
+</view>

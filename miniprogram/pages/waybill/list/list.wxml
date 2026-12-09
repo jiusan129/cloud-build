@@ -1,0 +1,106 @@
+<view class="page page-tab">
+  <!-- 游客态：登录引导 -->
+  <block wx:if="{{guest}}">
+    <view class="gate">
+      <view class="gate-icon">单</view>
+      <view class="gate-title">登录后查看你的订单</view>
+      <view class="gate-desc">登录可查看托运订单的实时状态、车辆位置与环境数据</view>
+      <view class="btn btn-primary gate-btn" bindtap="goLogin">立即登录</view>
+      <view class="gate-link" bindtap="goHome">先去首页了解服务</view>
+    </view>
+
+    <view class="card">
+      <view class="card-hd"><text class="card-title">订单里能看到什么</text></view>
+      <view class="gate-li"><text class="gl-no">01</text>订单状态与运输进度</view>
+      <view class="gate-li"><text class="gl-no">02</text>车辆实时位置与历史轨迹</view>
+      <view class="gate-li"><text class="gl-no">03</text>舱内温度、湿度、震动曲线</view>
+      <view class="gate-li"><text class="gl-no">04</text>异常告警与客服处理记录</view>
+    </view>
+  </block>
+
+  <!-- 已登录：订单列表 -->
+  <block wx:else>
+  <!-- 搜索 -->
+  <view class="search">
+    <text class="s-icon">🔍</text>
+    <input
+      class="search-input"
+      placeholder="搜索运单号 / 宠物名 / 目的地"
+      value="{{keyword}}"
+      confirm-type="search"
+      bindinput="onSearchInput"
+      bindconfirm="onSearch"
+    />
+    <text class="s-clear" wx:if="{{keyword}}" bindtap="clearSearch">✕</text>
+  </view>
+
+  <!-- 状态筛选 -->
+  <scroll-view class="tabs-scroll" scroll-x enable-flex>
+    <view class="tabs-inner">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="key"
+        class="tab-pill {{activeTab === item.key ? 'tab-pill-on' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="switchTab"
+      >{{item.label}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="total-tip" wx:if="{{inited}}">共 {{total}} 条运单</view>
+
+  <!-- 列表 -->
+  <view
+    class="card item"
+    wx:for="{{list}}"
+    wx:key="id"
+    bindtap="goDetail"
+    data-id="{{item.id}}"
+  >
+    <view class="item-hd">
+      <text class="item-no">{{item.waybillNo}}</text>
+      <status-tag status="{{item.status}}" text="{{item.statusText}}" size="small"></status-tag>
+    </view>
+
+    <view class="item-main">
+      <view class="avatar" style="background:{{item.pet.color}}">{{item.avatarText}}</view>
+      <view class="flex1">
+        <view class="item-pet">{{item.pet.name}} · {{item.pet.breed}}</view>
+        <view class="item-route">{{item.from}} → {{item.to}}</view>
+        <view class="item-addr ellipsis">{{item.toDetail}}</view>
+      </view>
+    </view>
+
+    <view class="item-ft">
+      <view class="ft-cell">
+        <text class="ft-k">舱温</text>
+        <text class="ft-v num">{{item.tempText}}</text>
+      </view>
+      <view class="ft-cell">
+        <text class="ft-k">剩余</text>
+        <text class="ft-v num">{{item.remainText}}</text>
+      </view>
+      <view class="ft-cell">
+        <text class="ft-k">运费</text>
+        <text class="ft-v num txt-danger">¥{{item.feeText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <empty-state
+    wx:if="{{inited && list.length === 0}}"
+    text="没有符合条件的运单"
+    desc="换个筛选条件或直接下单试试"
+    actionText="去下单"
+    bind:action="goCreate"
+  ></empty-state>
+
+  <view class="load-more" wx:if="{{list.length > 0}}">
+    <text wx:if="{{loading}}">加载中…</text>
+    <text wx:elif="{{!hasMore}}">已经到底啦</text>
+  </view>
+  </block>
+</view>
+
+<role-tabbar />
+

@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "告警中心",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "status-tag": "/components/status-tag/index",
+    "empty-state": "/components/empty-state/index",
+    "role-tabbar": "/components/role-tabbar/role-tabbar"
+  }
+}

@@ -1,0 +1,144 @@
+.track-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+.map {
+  width: 100%;
+  height: 100%;
+}
+
+.refresh-btn {
+  position: absolute;
+  top: 24rpx;
+  right: 24rpx;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 32rpx;
+  padding: 12rpx 28rpx;
+  font-size: 24rpx;
+  color: #2BA471;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.12);
+}
+
+.legend {
+  position: absolute;
+  top: 24rpx;
+  left: 24rpx;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12rpx;
+  padding: 14rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+.lg { display: flex; align-items: center; margin: 4rpx 0; font-size: 20rpx; color: #646A73; }
+.lg-dot { width: 14rpx; height: 14rpx; border-radius: 50%; margin-right: 10rpx; }
+.lg-start { background: #4E8EF7; }
+.lg-current { background: #F54A45; }
+.lg-end { background: #2BA471; }
+/* 线型图例：用小横条表示折线，比圆点更准确 */
+.lg-line { width: 26rpx; height: 8rpx; border-radius: 4rpx; margin-right: 10rpx; }
+.lg-travel { background: #2BA471; }
+.lg-plan { background: rgba(51, 112, 255, 0.33); }
+
+/* 干线走廊途经点 */
+.ip-route {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0 4rpx;
+}
+.ip-route-scroll { flex: 1; white-space: nowrap; }
+.ip-route-scroll ::-webkit-scrollbar { display: none; }
+.wp {
+  display: inline-block;
+  text-align: center;
+  padding: 8rpx 20rpx;
+  margin-right: 12rpx;
+  background: #F1F4FF;
+  border-radius: 10rpx;
+}
+.wp-name { display: block; font-size: 22rpx; color: #3370FF; font-weight: 600; }
+.wp-km { display: block; font-size: 18rpx; color: #8F959E; margin-top: 2rpx; }
+.ip-route-km {
+  flex-shrink: 0;
+  font-size: 20rpx;
+  color: #8F959E;
+  margin-left: 12rpx;
+}
+
+.info-panel {
+  position: absolute;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: calc(24rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.1);
+}
+.ip-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #EFF0F1;
+}
+.ip-plate { font-size: 32rpx; font-weight: 600; }
+.ip-driver { font-size: 22rpx; color: #8F959E; margin-top: 4rpx; }
+.ip-call {
+  padding: 10rpx 28rpx;
+  border-radius: 28rpx;
+  background: #E7F5EF;
+  color: #2BA471;
+  font-size: 24rpx;
+}
+
+.ip-metrics { display: flex; padding: 24rpx 0; }
+.ip-m { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.ip-num { font-size: 38rpx; font-weight: 600; color: #1F2329; }
+.ip-unit { font-size: 20rpx; color: #8F959E; margin-top: -4rpx; }
+.ip-k { font-size: 22rpx; color: #8F959E; margin-top: 6rpx; }
+
+.ip-eta {
+  display: flex;
+  align-items: center;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #EFF0F1;
+}
+.ip-eta-k { font-size: 22rpx; color: #8F959E; margin-right: 12rpx; }
+.ip-eta-v { font-size: 28rpx; font-weight: 600; color: #2BA471; flex: 1; }
+.ip-detail { font-size: 24rpx; color: #8F959E; }
+
+/* 定位降级提示条：压在刷新按钮下方，不挡地图中心 */
+.degrade-tip {
+  position: absolute;
+  left: 24rpx;
+  right: 24rpx;
+  top: 96rpx;
+  display: flex;
+  align-items: flex-start;
+  padding: 16rpx 20rpx;
+  border-radius: 12rpx;
+  background: rgba(255, 179, 0, 0.94);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.12);
+  z-index: 12;
+}
+.dt-icon {
+  flex: none;
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 12rpx;
+  border-radius: 50%;
+  background: #fff;
+  color: #B26A00;
+  font-size: 24rpx;
+  font-weight: 700;
+  line-height: 32rpx;
+  text-align: center;
+}
+.dt-text {
+  flex: 1;
+  font-size: 24rpx;
+  line-height: 36rpx;
+  color: #5C3B00;
+}

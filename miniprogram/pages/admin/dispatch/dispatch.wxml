@@ -1,0 +1,87 @@
+<view class="page page-tab">
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="tab {{activeTab === item.key ? 'tab-active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="switchTab"
+    >{{item.label}}</view>
+  </view>
+
+  <view class="card wb" wx:for="{{list}}" wx:key="id">
+    <view class="wb-hd">
+      <text class="wb-no">{{item.waybillNo}}</text>
+      <text class="wb-wait">{{item.waitMinutes}} 分钟前下单</text>
+    </view>
+
+    <view class="wb-pet">
+      <text class="wb-pet-name">{{item.petName}}</text>
+      <text class="wb-pet-breed">{{item.petBreed}}</text>
+      <text class="wb-owner">货主 {{item.ownerName}}</text>
+    </view>
+
+    <view class="wb-route">
+      <text class="wb-city">{{item.from}}</text>
+      <text class="wb-arrow">→</text>
+      <text class="wb-city">{{item.to}}</text>
+    </view>
+
+    <view class="wb-meta">
+      <text>里程 {{item.distanceKm}} km</text>
+      <text>运费 ¥{{item.fee}}</text>
+      <text>要求送达 {{item.expectTime}}</text>
+    </view>
+
+    <view class="wb-driver" wx:if="{{item.driverName}}">
+      已派给 {{item.driverName}}<text wx:if="{{item.driverPlate}}"> · {{item.driverPlate}}</text>
+    </view>
+
+    <view class="wb-ft">
+      <view class="btn btn-ghost btn-sm" data-id="{{item.id}}" bindtap="goDetail">查看详情</view>
+      <block wx:if="{{activeTab === 'UNASSIGNED'}}">
+        <view class="btn btn-primary btn-sm" data-idx="{{index}}" bindtap="openSheet">指派司机</view>
+      </block>
+      <block wx:else>
+        <view class="btn btn-line btn-sm" data-idx="{{index}}" bindtap="recall">收回派单</view>
+        <view class="btn btn-primary btn-sm" data-idx="{{index}}" bindtap="openSheet">改派</view>
+      </block>
+    </view>
+  </view>
+
+  <empty-state
+    wx:if="{{inited && list.length === 0}}"
+    text="{{activeTab === 'UNASSIGNED' ? '待派单池是空的' : '没有等待接单的运单'}}"
+    desc="{{activeTab === 'UNASSIGNED' ? '客户端下单后会出现在这里' : '派出去的单司机接单后就进「运输中」了'}}"
+  ></empty-state>
+</view>
+
+<!-- 司机选择弹层 -->
+<view class="mask" wx:if="{{sheetVisible}}" bindtap="closeSheet"></view>
+<view class="sheet" wx:if="{{sheetVisible}}">
+  <view class="sheet-hd" catchtap="noop">
+    <text class="sheet-title">{{activeTab === 'ASSIGNED' ? '改派司机' : '选择司机'}}</text>
+    <text class="sheet-sub">{{current.waybillNo}} · {{current.from}} → {{current.to}}</text>
+  </view>
+  <scroll-view scroll-y class="sheet-body">
+    <view
+      wx:for="{{drivers}}"
+      wx:key="id"
+      class="drv {{pickedId === item.id ? 'drv-on' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="pickDriver"
+    >
+      <view class="flex1">
+        <view class="drv-name">{{item.label}}</view>
+        <view class="drv-meta">{{item.dept || '未分组'}} · 在途 {{item.running}} 单 · 待接 {{item.pending}} 单</view>
+      </view>
+      <view class="drv-tick {{pickedId === item.id ? 'on' : ''}}"></view>
+    </view>
+  </scroll-view>
+  <view class="sheet-ft">
+    <view class="btn btn-ghost flex1" bindtap="closeSheet">取消</view>
+    <view class="btn btn-primary flex1" bindtap="confirmAssign">确认派单</view>
+  </view>
+</view>
+
+<role-tabbar />

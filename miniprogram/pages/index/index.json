@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "宠物运输",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "status-tag": "/components/status-tag/index",
+    "empty-state": "/components/empty-state/index",
+    "metric-card": "/components/metric-card/index",
+    "role-tabbar": "/components/role-tabbar/role-tabbar"
+  }
+}

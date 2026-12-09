@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/bind/bind",
+    "pages/driver/home/home",
+    "pages/cs/home/home",
+    "pages/admin/home/home",
+    "pages/admin/users/users",
+    "pages/admin/dispatch/dispatch",
+    "pages/waybill/list/list",
+    "pages/waybill/detail/detail",
+    "pages/order/create/create",
+    "pages/track/track",
+    "pages/env/env",
+    "pages/alarm/list/list",
+    "pages/alarm/detail/detail",
+    "pages/eta/eta",
+    "pages/pet/list/list",
+    "pages/carrier/tasks/tasks",
+    "pages/sign/sign",
+    "pages/message/message",
+    "pages/mine/mine",
+    "pages/help/help",
+    "pages/about/about"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#2BA471",
+    "navigationBarTitleText": "宠物运输",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F6F8",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于司机端上报运输车辆实时位置，便于货主查看运输轨迹"
+    }
+  },
+  "requiredPrivateInfos": ["getLocation"],
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

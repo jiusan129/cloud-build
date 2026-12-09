@@ -1,0 +1,78 @@
+<view class="page page-tab">
+  <!-- 未处理统计 -->
+  <view class="summary">
+    <view class="sum-left">
+      <text class="sum-num num">{{unhandled}}</text>
+      <text class="sum-label">条待处理告警</text>
+    </view>
+    <view class="sum-toggle {{onlyUnhandled ? 'sum-toggle-on' : ''}}" bindtap="toggleUnhandled">
+      {{onlyUnhandled ? '仅看未处理' : '全部告警'}}
+    </view>
+  </view>
+
+  <!-- 微信订阅消息：只对宠物主/司机开放，客服与管理员是坐席角色，站内处理即可 -->
+  <view
+    class="sub-card {{sub.state === 'on' ? 'sub-card-on' : ''}}"
+    wx:if="{{showSub}}"
+    bindtap="onSubscribe"
+  >
+    <view class="sub-bell {{sub.state === 'on' ? 'sub-bell-on' : ''}}"></view>
+    <view class="sub-main">
+      <view class="sub-hd">
+        <text class="sub-title">{{sub.title}}</text>
+        <text class="sub-tag" wx:if="{{sub.mock && !sub.configured}}">演示</text>
+      </view>
+      <view class="sub-desc">{{sub.desc}}</view>
+    </view>
+    <view class="sub-btn">{{sub.btn}}</view>
+  </view>
+
+  <!-- 级别筛选 -->
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="tab {{activeTab === item.key ? 'tab-active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="switchTab"
+    >{{item.label}}</view>
+  </view>
+
+  <!-- 告警列表 -->
+  <view
+    class="card alarm {{item.handled ? 'alarm-done' : ''}}"
+    wx:for="{{list}}"
+    wx:key="id"
+    bindtap="goDetail"
+    data-id="{{item.id}}"
+  >
+    <view class="alarm-bar lv-{{item.level}}"></view>
+    <view class="alarm-body">
+      <view class="alarm-hd">
+        <view class="row">
+          <status-tag status="{{item.level}}" text="{{item.levelText}}" size="small"></status-tag>
+          <text class="alarm-type">{{item.typeText}}</text>
+        </view>
+        <text class="alarm-handled" wx:if="{{item.handled}}">已处理</text>
+        <text class="alarm-time" wx:else>{{item.time}}</text>
+      </view>
+
+      <view class="alarm-title">{{item.title}}</view>
+      <view class="alarm-desc ellipsis-2">{{item.desc}}</view>
+
+      <view class="alarm-ft">
+        <text class="alarm-no">{{item.waybillNo}} · {{item.petName}}</text>
+        <text class="alarm-link">查看详情 ›</text>
+      </view>
+    </view>
+  </view>
+
+  <empty-state
+    wx:if="{{inited && list.length === 0}}"
+    text="暂无告警记录"
+    desc="运输过程中一旦出现温度、震动异常会在这里提醒"
+  ></empty-state>
+</view>
+
+<role-tabbar />
+

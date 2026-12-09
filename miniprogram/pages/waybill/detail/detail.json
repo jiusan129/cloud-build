@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "运单详情",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "status-tag": "/components/status-tag/index",
+    "timeline": "/components/timeline/index",
+    "empty-state": "/components/empty-state/index"
+  }
+}

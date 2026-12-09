@@ -1,0 +1,61 @@
+.s-icon { font-size: 26rpx; opacity: 0.6; }
+.s-clear { font-size: 24rpx; color: #8F959E; padding: 0 8rpx; }
+
+.tabs-scroll { width: 100%; white-space: nowrap; margin-bottom: 16rpx; }
+.tabs-inner { display: flex; padding: 4rpx 0; }
+.tab-pill {
+  flex-shrink: 0;
+  padding: 12rpx 28rpx;
+  margin-right: 16rpx;
+  border-radius: 32rpx;
+  background: #fff;
+  font-size: 26rpx;
+  color: #646A73;
+}
+.tab-pill-on { background: #2BA471; color: #fff; font-weight: 500; }
+
+.total-tip { font-size: 22rpx; color: #8F959E; margin: 4rpx 4rpx 16rpx; }
+
+.item { padding: 24rpx; }
+.item-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18rpx;
+  border-bottom: 1rpx solid #EFF0F1;
+}
+.item-no { font-size: 24rpx; color: #646A73; }
+
+.item-main { display: flex; align-items: flex-start; padding: 20rpx 0; }
+.avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  color: #6B4F3A;
+  font-weight: 600;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+.item-pet { font-size: 30rpx; font-weight: 600; }
+.item-route { font-size: 26rpx; color: #1F2329; margin-top: 6rpx; }
+.item-addr { font-size: 22rpx; color: #8F959E; margin-top: 4rpx; }
+
+.item-ft {
+  display: flex;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #EFF0F1;
+}
+.ft-cell { flex: 1; }
+.ft-k { font-size: 22rpx; color: #8F959E; display: block; }
+.ft-v { font-size: 26rpx; font-weight: 600; display: block; margin-top: 4rpx; }
+
+.load-more {
+  text-align: center;
+  font-size: 22rpx;
+  color: #B7BBC0;
+  padding: 24rpx 0 8rpx;
+}

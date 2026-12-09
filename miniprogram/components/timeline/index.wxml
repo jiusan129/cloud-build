@@ -1,0 +1,17 @@
+<view class="tl">
+  <view
+    wx:for="{{list}}"
+    wx:key="index"
+    class="tl-item {{item.done ? 'done' : ''}} {{item.active ? 'active' : ''}}"
+  >
+    <view class="tl-axis">
+      <view class="tl-dot"></view>
+      <view class="tl-line" wx:if="{{index < list.length - 1}}"></view>
+    </view>
+    <view class="tl-body">
+      <view class="tl-title">{{item.title}}</view>
+      <view class="tl-time" wx:if="{{item.time}}">{{item.time}}</view>
+      <view class="tl-desc" wx:if="{{item.desc}}">{{item.desc}}</view>
+    </view>
+  </view>
+</view>

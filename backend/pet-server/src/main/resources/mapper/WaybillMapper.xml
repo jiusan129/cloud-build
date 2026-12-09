@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pet.monitor.mapper.WaybillMapper">
+
+    <!-- 一单一行：宠物、司机、最新一条环境采样都由视图 v_waybill_list 带出来。
+         这段 4 表 join 原来写在这里，列表、详情、环境曲线、ETA 四处各抄一遍；
+         v1.2 起固化进视图，mapper 只留筛选与排序。
+
+         为什么最新采样用「相关子查询 + ORDER BY sampled_at DESC LIMIT 1」
+         而不是 MAX(id)：插入顺序不一定等于采样时间顺序。视图里已按
+         (waybill_id, sampled_at) 索引取，EXPLAIN 确认视图是 merge 算法，
+         WHERE 条件下推到基表，分页不会退化成全视图物化。 -->
+    <select id="selectFlat" resultType="com.pet.monitor.domain.dto.WaybillFlat">
+        SELECT *
+        FROM v_waybill_list
+        <where>
+            <if test="ownerId != null">AND owner_id = #{ownerId}</if>
+            <if test="driverId != null">AND driver_id = #{driverId}</if>
+            <!-- 「运输中」页签要把「待签收」一起带出来：到站不是终态，还在司机手上 -->
+            <if test="status != null and status != ''">
+                <choose>
+                    <when test="status == 'IN_TRANSIT'">AND status IN ('IN_TRANSIT', 'ARRIVED')</when>
+                    <otherwise>AND status = #{status}</otherwise>
+                </choose>
+            </if>
+            <if test="key != null and key != ''">
+                AND (waybill_no = #{key} OR id = #{key})
+            </if>
+            <!-- 列表页的搜索框：运单号 / 宠物名 / 收货城市都能搜到 -->
+            <if test="keyword != null and keyword != ''">
+                AND (waybill_no LIKE CONCAT('%', #{keyword}, '%')
+                     OR pet_name LIKE CONCAT('%', #{keyword}, '%')
+                     OR to_city LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY created_at DESC
+    </select>
+</mapper>

@@ -1,0 +1,54 @@
+<view class="page">
+  <view class="logo-box">
+    <view class="logo">宠</view>
+    <view class="app-name">宠物运输全程监控系统</view>
+    <view class="app-ver">v{{version}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-hd"><text class="card-title">项目说明</text></view>
+    <view class="txt">
+      本系统为本科毕业设计作品，在既有的物流运输小程序基础上改造为宠物运输场景，
+      覆盖「下单—揽收—在途监控—异常告警—交接签收」全流程，
+      并补齐后端服务与算法层（停留点识别、卡尔曼滤波 ETA、规则引擎告警）。
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-hd"><text class="card-title">技术栈</text></view>
+    <view class="cell" wx:for="{{tech}}" wx:key="k">
+      <text class="cell-k">{{item.k}}</text>
+      <text class="cell-v">{{item.v}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-hd"><text class="card-title">算法与实现</text></view>
+    <view class="algo" wx:for="{{algos}}" wx:key="name">
+      <view class="algo-hd">
+        <text class="algo-name">{{item.name}}</text>
+        <text class="algo-tag">{{item.tag}}</text>
+      </view>
+      <view class="algo-desc">{{item.desc}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-hd"><text class="card-title">数据说明</text></view>
+    <view class="txt">
+      当前数据源为本地 mock（ENV = {{env}}），所有运单、宠物、告警、环境序列均由前端模拟生成，
+      未连接真实传感器。轨迹参考 T-Drive / GeoLife 公开数据集的思路模拟，
+      环境序列由确定性伪随机函数生成，保证每次进入曲线形状一致。
+    </view>
+  </view>
+
+  <view class="card limit">
+    <view class="card-hd"><text class="card-title">已知局限</text></view>
+    <view class="lim">1. 未接入真实 GPS 与传感器硬件，位置与环境为仿真数据；</view>
+    <view class="lim">2. ETA 模型的 MAE 指标来自仿真轨迹，尚未在真实运单上验证；</view>
+    <view class="lim">3. 数据生成器的速度配置存在失真（设计 80 km/h，实测均值 31.3 km/h），需修正后重新生成数据并重跑 DBSCAN；</view>
+    <view class="lim">4. 支付、电子合同等商用能力未实现。</view>
+  </view>
+
+  <view class="copyright">计算机科学与技术专业 · 毕业设计</view>
+</view>

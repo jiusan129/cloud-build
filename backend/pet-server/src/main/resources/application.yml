@@ -1,0 +1,94 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api/v1
+  # 小程序端只需要 JSON
+  compression:
+    enabled: true
+
+spring:
+  application:
+    name: pet-monitor-server
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 表结构以 sql/01_schema.sql 为准，后端不自动建表
+    # 本机开发库：独立安装的 MySQL 8.0，端口 3308（不是系统服务 MySQL84 的 3306）
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3308}/${DB_NAME:pet_transport}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:265511}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 5000
+  jackson:
+    date-format: yyyy-MM-dd HH:mm
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    # 用 slf4j 而不是 StdOutImpl：定时任务每轮都要读写几十条记录，
+    # 直接打 stdout 会把日志刷满；想看 SQL 就把下面 mapper 的级别调成 debug
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  mapper-locations: classpath*:mapper/**/*.xml
+  global-config:
+    db-config:
+      # 与 01_schema.sql 一致：逻辑删除字段统一叫 is_deleted
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+pet:
+  jwt:
+    # 演示用密钥，生产环境务必用环境变量覆盖（至少 32 字节，HS256 要求）
+    secret: ${JWT_SECRET:pet-monitor-demo-secret-key-please-change-in-prod}
+    expire-hours: 72
+  wechat:
+    # 小程序 AppID 不敏感，直接进仓库；AppSecret 只能走环境变量，绝不提交
+    app-id: ${WECHAT_APPID:wx966b572b340acba7}
+    app-secret: ${WECHAT_SECRET:}
+    # mock=true 时登录走本地派生 openid，四端流程能跑通但推不了订阅消息；
+    # 要真实推送必须 mock=false + 配好 AppSecret
+    mock: ${WECHAT_MOCK:true}
+    # developer / trial / formal：必须和真机上跑的小程序版本一致，
+    # 填错的表现是「接口返回成功但手机收不到」
+    miniprogram-state: ${WECHAT_MP_STATE:developer}
+    template:
+      # 模板 ID：「小程序后台 → 功能 → 订阅消息 → 我的模板」里复制
+      # 默认值对应「温湿度告警待处理通知」，换模板时连同下面的字段名一起改
+      alarm: ${WECHAT_TMPL_ALARM:ZPgR3RehLVTkHQhWTC2hSkzvMEwDYSK2L0BNjORCYbY}
+      eta: ${WECHAT_TMPL_ETA:qv28tvpN8Y0kp8cGlMGbVeBQjV4CjkmGukwA2CNszAk}
+      # 模板字段名映射（业务含义 → 微信字段名），必须与模板详情一致，
+      # 对不上微信会返回 47003 argument invalid
+      alarm-fields:
+        type: ${WECHAT_TMPL_ALARM_TYPE:thing1}                 # 告警类型
+        zone: ${WECHAT_TMPL_ALARM_ZONE:thing2}                 # 告警温区
+        value: ${WECHAT_TMPL_ALARM_VALUE:character_string3}    # 告警温湿度
+        source: ${WECHAT_TMPL_ALARM_SOURCE:thing5}             # 告警来源
+        hint: ${WECHAT_TMPL_ALARM_HINT:thing4}                 # 温馨提示
+
+      # 「订单状态通知」模板字段名：派单 / 接单 / 签收时推给货主
+      eta-fields:
+        status: ${WECHAT_TMPL_ETA_STATUS:thing2}                       # 订单状态
+        orderNo: ${WECHAT_TMPL_ETA_ORDER_NO:character_string1}         # 订单编号
+        from: ${WECHAT_TMPL_ETA_FROM:thing10}                          # 取件地址
+        driver: ${WECHAT_TMPL_ETA_DRIVER:thing6}                       # 配送人
+        phone: ${WECHAT_TMPL_ETA_PHONE:phone_number7}                  # 联系电话
+
+  # 定时任务：采样入库 + 告警扫描 / 停留点识别 / ETA 落表
+  # 演示时把 telemetry-ms 调小（如 15000）就能快速看到轨迹推进与告警产生，
+  # 生产按 3 分钟一采即可，两者只差配置，不动代码
+  scheduler:
+    enabled: ${SCHEDULER_ENABLED:true}
+    telemetry-ms: ${SCHEDULER_TELEMETRY_MS:180000}
+    stop-ms: ${SCHEDULER_STOP_MS:600000}
+    eta-ms: ${SCHEDULER_ETA_MS:180000}
+    init-delay-ms: ${SCHEDULER_INIT_DELAY_MS:20000}
+
+logging:
+  level:
+    com.pet.monitor: debug
+    # mapper 单独压到 info：MyBatis 的 SQL 日志在 debug 级别，
+    # 这样既能看业务日志，又不会被定时任务的 SQL 淹没
+    com.pet.monitor.mapper: info

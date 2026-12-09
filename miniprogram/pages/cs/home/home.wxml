@@ -1,0 +1,93 @@
+<view class="page page-tab">
+  <!-- 身份卡 -->
+  <view class="hero">
+    <view class="row">
+      <view class="hero-avatar">{{user.nickname ? user.nickname[0] : '客'}}</view>
+      <view class="flex1">
+        <view class="hero-name">
+          {{user.nickname || '客服'}}
+          <text class="hero-badge">{{user.title || '客服专员'}}</text>
+        </view>
+        <view class="hero-meta">{{user.workNo || '--'}} · {{user.dept || '客户服务中心'}}</view>
+      </view>
+      <view class="hero-shift">当班中</view>
+    </view>
+  </view>
+
+  <!-- 工单指标 -->
+  <view class="grid4">
+    <view class="g-cell">
+      <text class="g-num num c-warn">{{stats.pending || 0}}</text>
+      <text class="g-k">待处理</text>
+    </view>
+    <view class="g-cell">
+      <text class="g-num num c-danger">{{stats.critical || 0}}</text>
+      <text class="g-k">严重工单</text>
+    </view>
+    <view class="g-cell">
+      <text class="g-num num">{{stats.todayDone || 0}}</text>
+      <text class="g-k">今日已办</text>
+    </view>
+    <view class="g-cell">
+      <text class="g-num num">{{stats.avgResp || 0}}<text class="g-unit">分</text></text>
+      <text class="g-k">平均响应</text>
+    </view>
+  </view>
+
+  <!-- 待处理工单 -->
+  <view class="card">
+    <view class="card-hd">
+      <text class="card-title">待处理工单</text>
+      <text class="card-more" bindtap="goAlarmList">全部 ›</text>
+    </view>
+    <view class="empty" wx:if="{{inited && !tickets.length}}">所有工单均已处理，辛苦了</view>
+    <view class="tk-item" wx:for="{{tickets}}" wx:key="id">
+      <view class="tk-hd" data-id="{{item.id}}" bindtap="goDetail">
+        <view class="tk-level {{item.level === 'CRITICAL' ? 'lv-critical' : (item.level === 'WARNING' ? 'lv-warn' : 'lv-info')}}">
+          {{item.levelText}}
+        </view>
+        <view class="flex1">
+          <view class="tk-title ellipsis">{{item.title}}</view>
+          <view class="tk-meta">{{item.typeText}} · {{item.waybillNo}}</view>
+        </view>
+        <text class="tk-arrow">›</text>
+      </view>
+      <view class="tk-desc">{{item.desc}}</view>
+      <view class="tk-foot">
+        <text class="tk-time">{{item.time}}</text>
+        <view class="tk-ops">
+          <view class="btn btn-sm btn-line" data-no="{{item.waybillNo}}" bindtap="contact">回访客户</view>
+          <view class="btn btn-sm handle-btn" data-id="{{item.id}}" bindtap="goDetail">去处理</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近已办 -->
+  <view class="card" wx:if="{{recentHandled.length}}">
+    <view class="card-hd">
+      <text class="card-title">最近已办</text>
+    </view>
+    <view class="hd-item" wx:for="{{recentHandled}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="hd-dot"></view>
+      <view class="flex1">
+        <view class="hd-title ellipsis">{{item.title}}</view>
+        <view class="hd-meta">{{item.handler}} · {{item.handleTime}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick">
+    <view class="q-item" bindtap="goWaybill">
+      <view class="q-icon">运</view>
+      <text>运单查询</text>
+    </view>
+    <view class="q-item" bindtap="goAlarmList">
+      <view class="q-icon">警</view>
+      <text>告警中心</text>
+    </view>
+  </view>
+</view>
+
+<role-tabbar />

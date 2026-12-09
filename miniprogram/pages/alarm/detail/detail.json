@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "告警详情",
+  "usingComponents": {
+    "status-tag": "/components/status-tag/index"
+  }
+}

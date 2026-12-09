@@ -1,0 +1,5 @@
+model,mae_min,rmse_min,mape_pct,samples
+linear(线性外推),22.60,56.02,37.37,23
+kalman(卡尔曼滤波),27.74,65.59,44.19,23
+history(历史均值),2.79,3.37,7.51,23
+fusion(加权融合),19.03,44.46,30.69,23

@@ -1,0 +1,243 @@
+/* 悬浮胶囊式底部导航 */
+.dock {
+  position: fixed;
+  left: 32rpx;
+  right: 32rpx;
+  bottom: calc(24rpx + env(safe-area-inset-bottom));
+  height: 116rpx;
+  z-index: 120;
+}
+
+/* 中间凸起：白色圆形托底，让胶囊顶边在圆钮处鼓起 */
+.bump {
+  position: absolute;
+  left: 50%;
+  top: -62rpx;
+  width: 150rpx;
+  height: 150rpx;
+  margin-left: -75rpx;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 -6rpx 20rpx rgba(23, 33, 45, 0.05);
+}
+
+/* 胶囊主体 */
+.pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 58rpx;
+  background: #fff;
+  box-shadow: 0 10rpx 34rpx rgba(23, 33, 45, 0.12);
+}
+
+.items {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+}
+
+.tb {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #98A0A8;
+}
+
+.tb.on {
+  color: var(--rc, #2BA471);
+}
+
+.tb-txt {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  line-height: 1;
+}
+
+.tb.on .tb-txt {
+  font-weight: 600;
+}
+
+/* ---------------- 中间圆钮 ---------------- */
+.fab {
+  position: absolute;
+  left: 50%;
+  top: -46rpx;
+  width: 120rpx;
+  height: 120rpx;
+  margin-left: -60rpx;
+  border-radius: 50%;
+  background: var(--rc, #2BA471);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10rpx 26rpx rgba(23, 33, 45, 0.26);
+}
+
+.fab-hover {
+  opacity: 0.85;
+}
+
+.fab-grid {
+  width: 38rpx;
+  height: 38rpx;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: space-between;
+  justify-content: space-between;
+}
+
+.fab-grid .g {
+  width: 15rpx;
+  height: 15rpx;
+  border-radius: 4rpx;
+  background: #fff;
+}
+
+/* ---------------- 纯 CSS 图标 ---------------- */
+.tb-ic {
+  position: relative;
+  width: 40rpx;
+  height: 40rpx;
+}
+
+/* 首页：屋顶 + 屋身 */
+.ic-home::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 9rpx;
+  width: 24rpx;
+  height: 24rpx;
+  margin-left: -12rpx;
+  border-top: 4rpx solid;
+  border-left: 4rpx solid;
+  border-radius: 4rpx 0 0 0;
+  transform: rotate(45deg);
+}
+
+.ic-home::after {
+  content: '';
+  position: absolute;
+  left: 9rpx;
+  bottom: 1rpx;
+  width: 22rpx;
+  height: 17rpx;
+  border: 4rpx solid;
+  border-top: 0;
+  border-radius: 0 0 4rpx 4rpx;
+  box-sizing: border-box;
+}
+
+/* 下单：加号方块 */
+.ic-add::before {
+  content: '';
+  position: absolute;
+  left: 3rpx;
+  top: 3rpx;
+  width: 34rpx;
+  height: 34rpx;
+  border: 4rpx solid;
+  border-radius: 11rpx;
+  box-sizing: border-box;
+}
+
+.ic-add::after {
+  content: '+';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+/* 订单：单据夹 */
+.ic-list::before {
+  content: '';
+  position: absolute;
+  left: 5rpx;
+  top: 7rpx;
+  width: 30rpx;
+  height: 30rpx;
+  border: 4rpx solid;
+  border-radius: 6rpx;
+  box-sizing: border-box;
+}
+
+.ic-list::after {
+  content: '';
+  position: absolute;
+  left: 14rpx;
+  top: 2rpx;
+  width: 12rpx;
+  height: 9rpx;
+  border: 4rpx solid;
+  border-radius: 4rpx;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+/* 我的：头 + 肩 */
+.ic-mine::before {
+  content: '';
+  position: absolute;
+  left: 13rpx;
+  top: 3rpx;
+  width: 14rpx;
+  height: 14rpx;
+  border: 4rpx solid;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.ic-mine::after {
+  content: '';
+  position: absolute;
+  left: 5rpx;
+  bottom: 3rpx;
+  width: 30rpx;
+  height: 15rpx;
+  border: 4rpx solid;
+  border-bottom: 0;
+  border-radius: 16rpx 16rpx 0 0;
+  box-sizing: border-box;
+}
+
+/* 告警：圆圈叹号 */
+.ic-alarm::before {
+  content: '';
+  position: absolute;
+  left: 4rpx;
+  top: 4rpx;
+  width: 32rpx;
+  height: 32rpx;
+  border: 4rpx solid;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.ic-alarm::after {
+  content: '!';
+  position: absolute;
+  left: 0;
+  top: 2rpx;
+  width: 40rpx;
+  height: 34rpx;
+  line-height: 34rpx;
+  text-align: center;
+  font-size: 24rpx;
+  font-weight: 700;
+}

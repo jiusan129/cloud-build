@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "客服工单台",
+  "navigationBarBackgroundColor": "#FF8800",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "role-tabbar": "/components/role-tabbar/role-tabbar"
+  }
+}

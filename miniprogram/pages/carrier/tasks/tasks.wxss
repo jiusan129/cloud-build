@@ -1,0 +1,60 @@
+.stat-card {
+  background: linear-gradient(135deg, #1E8F60 0%, #157A50 100%);
+  border-radius: 20rpx;
+  padding: 32rpx 28rpx;
+  color: #fff;
+  margin-bottom: 24rpx;
+}
+.sc-title { font-size: 26rpx; opacity: 0.9; margin-bottom: 24rpx; }
+.sc-row { display: flex; }
+.sc-item { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.sc-num { font-size: 38rpx; font-weight: 600; }
+.sc-k { font-size: 20rpx; opacity: 0.82; margin-top: 6rpx; }
+
+.task { padding: 24rpx; }
+
+/* 抢单池角标：有新单可抢时在 tab 上提示数字 */
+.tab-badge {
+  display: inline-block;
+  min-width: 28rpx;
+  margin-left: 6rpx;
+  padding: 0 8rpx;
+  border-radius: 20rpx;
+  background: #F54A45;
+  color: #fff;
+  font-size: 18rpx;
+  line-height: 28rpx;
+  text-align: center;
+}.task-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18rpx;
+  border-bottom: 1rpx solid #EFF0F1;
+}
+.task-no { font-size: 24rpx; color: #646A73; }
+.task-body { padding: 20rpx 0; }
+.task-pet { font-size: 30rpx; font-weight: 600; }
+.task-route {
+  display: flex;
+  align-items: center;
+  margin-top: 10rpx;
+  font-size: 26rpx;
+}
+.tr-city { color: #1F2329; }
+.tr-arrow { color: #B7BBC0; margin: 0 12rpx; }
+.task-info {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #8F959E;
+}
+.task-info text { margin-right: 20rpx; }
+
+.task-ft {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #EFF0F1;
+}

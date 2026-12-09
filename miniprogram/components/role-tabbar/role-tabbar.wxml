@@ -1,0 +1,33 @@
+<view class="dock" wx:if="{{show}}" style="--rc:{{color}}">
+  <!-- 胶囊主体与中间凸起 -->
+  <view class="bump"></view>
+  <view class="pill"></view>
+
+  <!-- 四个导航位（中间留空给圆钮） -->
+  <view class="items">
+    <view
+      class="tb {{active === item.key ? 'on' : ''}} {{item.center ? 'tb-holder' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      data-url="{{item.url}}"
+      data-mode="{{item.mode}}"
+      bindtap="onTap"
+    >
+      <block wx:if="{{!item.center}}">
+        <view class="tb-ic ic-{{item.icon}}"></view>
+        <text class="tb-txt">{{item.label}}</text>
+      </block>
+    </view>
+  </view>
+
+  <!-- 中间圆钮 -->
+  <view class="fab" bindtap="onMore" hover-class="fab-hover" hover-stay-time="80">
+    <view class="fab-grid">
+      <view class="g"></view>
+      <view class="g"></view>
+      <view class="g"></view>
+      <view class="g"></view>
+    </view>
+  </view>
+</view>

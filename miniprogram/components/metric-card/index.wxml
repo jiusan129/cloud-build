@@ -1,0 +1,8 @@
+<view class="mc mc-{{state}}">
+  <view class="mc-label">{{label}}</view>
+  <view class="mc-value" style="color:{{color}}">
+    <text class="num">{{value}}</text>
+    <text class="mc-unit">{{unit}}</text>
+  </view>
+  <view class="mc-hint" wx:if="{{hint}}">{{hint}}</view>
+</view>

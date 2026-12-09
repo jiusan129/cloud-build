@@ -1,0 +1,92 @@
+<view class="page page-bottom">
+  <!-- 运单信息 -->
+  <view class="card waybill" wx:if="{{detail}}">
+    <view class="wb-hd">
+      <text class="wb-no">{{detail.waybillNo}}</text>
+      <status-tag status="{{detail.status}}" text="{{detail.statusText}}" size="small"></status-tag>
+    </view>
+    <view class="wb-route">{{detail.from.city}} → {{detail.to.city}}</view>
+    <view class="wb-pet">{{detail.pet.name}} · {{detail.pet.breed}} · {{detail.pet.weight}}kg</view>
+    <view class="wb-contact">收件人 {{detail.to.contact}} {{detail.to.phone}}</view>
+  </view>
+
+  <!-- 健康检查 -->
+  <view class="card">
+    <view class="card-hd">
+      <text class="card-title">宠物健康检查</text>
+      <text class="card-more">全部勾选后可签收</text>
+    </view>
+    <view
+      class="chk"
+      wx:for="{{checks}}"
+      wx:key="key"
+      data-index="{{index}}"
+      bindtap="toggleCheck"
+    >
+      <view class="chk-box {{item.checked ? 'chk-box-on' : ''}}">{{item.checked ? '✓' : ''}}</view>
+      <view class="flex1">
+        <view class="chk-label">{{item.label}}</view>
+        <view class="chk-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 现场照片 -->
+  <view class="card">
+    <view class="card-hd">
+      <text class="card-title">现场照片</text>
+      <text class="card-more">{{photos.length}}/3</text>
+    </view>
+    <view class="photos">
+      <view class="photo" wx:for="{{photos}}" wx:key="*this">
+        <image class="photo-img" src="{{item}}" mode="aspectFill"></image>
+        <view class="photo-del" data-index="{{index}}" catchtap="removePhoto">✕</view>
+      </view>
+      <view class="photo-add" bindtap="takePhoto" wx:if="{{photos.length < 3}}">+</view>
+    </view>
+  </view>
+
+  <!-- 签名 -->
+  <view class="card">
+    <view class="card-hd">
+      <text class="card-title">收件人签名</text>
+      <text class="card-more txt-primary" bindtap="clearSign">清除重签</text>
+    </view>
+
+    <view class="sign-area">
+      <canvas
+        type="2d"
+        id="signCanvas"
+        class="sign-canvas"
+        disable-scroll="{{true}}"
+        bindtouchstart="onTouchStart"
+        bindtouchmove="onTouchMove"
+        bindtouchend="onTouchEnd"
+      ></canvas>
+      <view class="sign-placeholder">请在此处手写签名</view>
+    </view>
+
+    <view class="form-item mt16">
+      <text class="form-label">签收人</text>
+      <input class="form-input" value="{{signName}}" bindinput="onNameInput" placeholder="请输入签收人姓名" />
+    </view>
+  </view>
+</view>
+
+<view class="footer-bar">
+  <view class="row">
+    <view class="flex1 sign-tip">签收即代表确认宠物状态完好</view>
+    <view class="btn btn-primary btn-sm" bindtap="submit">确认签收</view>
+  </view>
+</view>
+
+<!-- 签收凭证 -->
+<view class="mask" wx:if="{{receipt}}"></view>
+<view class="receipt" wx:if="{{receipt}}">
+  <view class="rc-icon">✓</view>
+  <view class="rc-title">签收成功</view>
+  <view class="rc-no">凭证号 {{receipt.receiptNo}}</view>
+  <view class="rc-time">{{receipt.signTime}}</view>
+  <view class="rc-desc">宠物已完成交接，运单状态已更新为「已完成」。</view>
+  <view class="btn btn-primary rc-btn" bindtap="backToDetail">返回运单详情</view>
+</view>

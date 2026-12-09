@@ -1,0 +1,110 @@
+.page {
+  background: #F5F6F8;
+}
+
+.note {
+  padding: 8rpx 4rpx 24rpx;
+}
+.note-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1F2329;
+}
+.note-desc {
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  color: #8F959E;
+  line-height: 1.65;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  height: 100rpx;
+  border-bottom: 1rpx solid #EFF0F1;
+}
+.field-last {
+  border-bottom: none;
+}
+.field-k {
+  width: 140rpx;
+  font-size: 28rpx;
+  color: #1F2329;
+  flex-shrink: 0;
+}
+.field-i {
+  flex: 1;
+  font-size: 28rpx;
+  text-align: right;
+  color: #1F2329;
+}
+.ph {
+  color: #C4C8CE;
+  font-size: 26rpx;
+}
+
+.err {
+  margin: 16rpx 4rpx 0;
+  font-size: 23rpx;
+  color: #F54A45;
+}
+
+.submit {
+  margin-top: 36rpx;
+  height: 92rpx;
+  border-radius: 46rpx;
+  font-size: 31rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.submit-off {
+  opacity: 0.65;
+}
+
+.tip {
+  margin-top: 20rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: #A8AEB6;
+}
+
+.demo {
+  margin-top: 48rpx;
+}
+.demo-title {
+  font-size: 23rpx;
+  color: #646A73;
+  font-weight: 500;
+  padding: 0 4rpx 12rpx;
+}
+.demo-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 22rpx 24rpx;
+  margin-bottom: 16rpx;
+}
+.demo-left {
+  flex: 1;
+  min-width: 0;
+}
+.demo-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1F2329;
+}
+.demo-no {
+  font-size: 21rpx;
+  color: #8F959E;
+  margin-top: 6rpx;
+}
+.demo-fill {
+  font-size: 24rpx;
+  color: #2BA471;
+  font-weight: 500;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}

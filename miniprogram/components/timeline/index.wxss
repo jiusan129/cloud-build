@@ -1,0 +1,54 @@
+.tl { padding: 4rpx 0; }
+.tl-item {
+  display: flex;
+  position: relative;
+  min-height: 96rpx;
+}
+.tl-axis {
+  width: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 8rpx;
+}
+.tl-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #D5D8DC;
+  flex-shrink: 0;
+}
+.tl-line {
+  width: 2rpx;
+  flex: 1;
+  background: #EFF0F1;
+  margin: 6rpx 0;
+}
+.tl-body { flex: 1; padding: 0 0 28rpx 8rpx; }
+.tl-title {
+  font-size: 28rpx;
+  color: #B7BBC0;
+  line-height: 1.5;
+}
+.tl-time {
+  font-size: 22rpx;
+  color: #B7BBC0;
+  margin-top: 4rpx;
+}
+.tl-desc {
+  font-size: 24rpx;
+  color: #B7BBC0;
+  margin-top: 4rpx;
+}
+/* 已完成节点 */
+.tl-item.done .tl-dot { background: #2BA471; }
+.tl-item.done .tl-line { background: #CDE9DC; }
+.tl-item.done .tl-title { color: #1F2329; font-weight: 500; }
+.tl-item.done .tl-time { color: #8F959E; }
+.tl-item.done .tl-desc { color: #646A73; }
+/* 当前节点 */
+.tl-item.active .tl-dot {
+  background: #2BA471;
+  box-shadow: 0 0 0 6rpx rgba(43, 164, 113, 0.15);
+}
+.tl-item.active .tl-title { color: #2BA471; font-weight: 600; }

@@ -1,0 +1,130 @@
+<view class="page page-tab">
+  <!-- 身份卡 -->
+  <view class="hero">
+    <view class="hero-row">
+      <view class="hero-avatar">{{user.nickname ? user.nickname[0] : '司'}}</view>
+      <view class="flex1">
+        <view class="hero-name">
+          {{user.nickname || '司机'}}
+          <text class="hero-badge">{{user.title || '承运司机'}}</text>
+        </view>
+        <view class="hero-meta">{{user.workNo || '--'}} · {{user.plateNo || '待分配'}}</view>
+      </view>
+      <view class="hero-online">在线</view>
+    </view>
+    <view class="hero-foot">
+      <view class="hero-foot-item">
+        <text class="hf-num num">{{onlineText}}</text>
+        <text class="hf-k">今日在线({{onlineUnit}})</text>
+      </view>
+      <view class="hero-foot-item">
+        <text class="hf-num num">{{onTimeRate}}</text>
+        <text class="hf-k">准点率(%)</text>
+      </view>
+      <view class="hero-foot-item">
+        <text class="hf-num num">{{mileage}}</text>
+        <text class="hf-k">今日里程(km)</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日概览 -->
+  <view class="grid4">
+    <view class="g-cell">
+      <text class="g-num num">{{todayStats.finished || 0}}</text>
+      <text class="g-k">已完成</text>
+    </view>
+    <view class="g-cell">
+      <text class="g-num num">{{todayStats.running || 0}}</text>
+      <text class="g-k">运输中</text>
+    </view>
+    <view class="g-cell">
+      <text class="g-num num">¥{{todayStats.revenue || 0}}</text>
+      <text class="g-k">今日收入</text>
+    </view>
+    <view class="g-cell">
+      <text class="g-num num">{{todayStats.alarmHandled || 0}}</text>
+      <text class="g-k">异常处理</text>
+    </view>
+  </view>
+
+  <!-- 正在运输 -->
+  <view class="card" wx:if="{{running.length}}">
+    <view class="card-hd">
+      <text class="card-title">正在运输</text>
+      <text class="card-more">{{running.length}} 单</text>
+    </view>
+    <view class="run-item" wx:for="{{running}}" wx:key="id">
+      <view class="row between">
+        <text class="ri-no">{{item.waybillNo}}</text>
+        <text class="ri-time">预计 {{item.expectTime}}</text>
+      </view>
+      <view class="ri-route">{{item.routeText}}</view>
+      <view class="ri-meta">{{item.petName}} · {{item.petBreed}} · {{item.distanceKm}}km · ¥{{item.feeText}}</view>
+      <view class="ri-actions">
+        <view class="btn btn-sm btn-line" data-no="{{item.waybillNo}}" bindtap="goTrack">实时轨迹</view>
+        <view class="btn btn-sm btn-line" data-no="{{item.waybillNo}}" bindtap="goEnv">环境监控</view>
+        <!-- 到站后司机做的是「交付」，签收只在客户本人手上 -->
+        <view
+          wx:if="{{item.status === 'ARRIVED' && !item.handoverTime}}"
+          class="btn btn-sm btn-ghost"
+          data-no="{{item.waybillNo}}"
+          bindtap="handover"
+        >确认到站交付</view>
+        <view wx:elif="{{item.status === 'ARRIVED'}}" class="btn btn-sm btn-done">已交付 · 待签收</view>
+        <view wx:if="{{item.status !== 'ARRIVED'}}" class="btn btn-sm btn-line" data-no="{{item.waybillNo}}" bindtap="report">上报位置</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 待接单 -->
+  <view class="card">
+    <view class="card-hd">
+      <text class="card-title">待接单任务</text>
+      <text class="card-more">{{pending.length}} 条</text>
+    </view>
+    <view class="empty" wx:if="{{inited && !pending.length}}">暂无待接单任务</view>
+    <view class="pd-item" wx:for="{{pending}}" wx:key="id">
+      <view class="row between">
+        <text class="pd-no">{{item.waybillNo}}</text>
+        <text class="pd-fee">¥{{item.feeText}}</text>
+      </view>
+      <view class="pd-route">{{item.routeText}}</view>
+      <view class="pd-meta">{{item.petName}} · {{item.petBreed}} · 全程 {{item.distanceKm}}km</view>
+      <view class="row between pd-foot">
+        <text class="pd-time">要求送达 {{item.expectTime}}</text>
+        <view class="btn btn-sm accept-btn" data-no="{{item.waybillNo}}" bindtap="accept">立即接单</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 异常提醒 -->
+  <view class="card" wx:if="{{alarms.length}}">
+    <view class="card-hd">
+      <text class="card-title">异常提醒</text>
+      <text class="card-more" bindtap="goAlarm">全部 ›</text>
+    </view>
+    <view class="alarm-item" wx:for="{{alarms}}" wx:key="id" data-id="{{item.id}}" bindtap="goAlarm">
+      <view class="ai-level {{item.level === 'CRITICAL' ? 'lv-critical' : (item.level === 'WARNING' ? 'lv-warn' : 'lv-info')}}">
+        {{item.levelText}}
+      </view>
+      <view class="flex1">
+        <view class="ai-title ellipsis">{{item.title}}</view>
+        <view class="ai-meta">{{item.waybillNo}} · {{item.time}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="quick">
+    <view class="q-item" bindtap="goTasks">
+      <view class="q-icon">单</view>
+      <text>全部任务</text>
+    </view>
+    <view class="q-item" bindtap="goAlarm">
+      <view class="q-icon">警</view>
+      <text>告警中心</text>
+    </view>
+  </view>
+</view>
+
+<role-tabbar />

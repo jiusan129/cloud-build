@@ -1,0 +1,142 @@
+/* 状态头 */
+.status-card {
+  border-radius: 20rpx;
+  padding: 32rpx 28rpx 24rpx;
+  color: #fff;
+  margin-bottom: 24rpx;
+  background: linear-gradient(135deg, #4E8EF7 0%, #3370FF 100%);
+}
+.status-COMPLETED, .status-DELIVERED { background: linear-gradient(135deg, #2BA471 0%, #1E8F60 100%); }
+.status-PENDING_PICKUP { background: linear-gradient(135deg, #FF9F43 0%, #F57C00 100%); }
+/* 已到站：用琥珀色，和「运输中」的蓝、'已完成'的绿都区分开，一眼能看出车到了但还没签收 */
+.status-ARRIVED { background: linear-gradient(135deg, #F0A020 0%, #D97706 100%); }
+.status-CANCELLED { background: linear-gradient(135deg, #A6ACB4 0%, #8F959E 100%); }
+
+.sc-top { display: flex; align-items: flex-start; justify-content: space-between; }
+.sc-state { font-size: 40rpx; font-weight: 600; }
+.sc-no { font-size: 22rpx; opacity: 0.85; margin-top: 8rpx; }
+.sc-pet { display: flex; flex-direction: column; align-items: center; }
+.sc-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #6B4F3A;
+  border: 2rpx solid rgba(255, 255, 255, 0.6);
+}
+.sc-pet-name { font-size: 22rpx; margin-top: 6rpx; opacity: 0.9; }
+
+.sc-eta { display: flex; align-items: baseline; margin-top: 24rpx; }
+.sc-eta-k { font-size: 22rpx; opacity: 0.85; margin-right: 12rpx; }
+.sc-eta-v { font-size: 32rpx; font-weight: 600; }
+
+.sc-progress { margin-top: 24rpx; }
+.sc-bar {
+  height: 8rpx;
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+.sc-in { height: 100%; background: #fff; border-radius: 4rpx; }
+.sc-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 22rpx;
+  opacity: 0.9;
+  margin-top: 10rpx;
+}
+
+/* 快捷操作 */
+.ops {
+  display: flex;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 26rpx 0;
+  margin-bottom: 24rpx;
+}
+.op {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 22rpx;
+  color: #646A73;
+}
+.op-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 22rpx;
+  background: #F5F6F8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  margin-bottom: 10rpx;
+}
+
+/* 地址 */
+.addr { padding: 4rpx 0; }
+.addr-row { display: flex; align-items: flex-start; }
+.dot {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  color: #fff;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+.dot-from { background: #4E8EF7; }
+.dot-to { background: #2BA471; }
+.addr-line {
+  width: 2rpx;
+  height: 32rpx;
+  background: #EFF0F1;
+  margin-left: 21rpx;
+  margin-top: 6rpx;
+  margin-bottom: 6rpx;
+}
+.addr-city { font-size: 28rpx; font-weight: 600; }
+.addr-detail { font-size: 24rpx; color: #646A73; margin-top: 4rpx; }
+.addr-contact { font-size: 22rpx; color: #8F959E; margin-top: 4rpx; }
+
+.call { color: #2BA471; font-size: 24rpx; margin-left: 12rpx; }
+
+/* 订单状态提醒卡片：一次性授权，额度用完提示「再加一条」 */
+.sub-card {
+  display: flex;
+  align-items: center;
+  background: #EAF7F1;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+.sub-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #157A50;
+}
+.sub-desc {
+  font-size: 22rpx;
+  color: #4B8C72;
+  margin-top: 6rpx;
+  line-height: 1.5;
+}
+.sub-btn {
+  flex-shrink: 0;
+  margin-left: 20rpx;
+  padding: 0 24rpx;
+  height: 58rpx;
+  line-height: 58rpx;
+  border-radius: 30rpx;
+  background: #2BA471;
+  color: #fff;
+  font-size: 24rpx;
+}

@@ -1,0 +1,1 @@
+<view class="st {{size === 'small' ? 'st-sm' : ''}}" style="color:{{color}};background:{{bg}}">{{label}}</view>

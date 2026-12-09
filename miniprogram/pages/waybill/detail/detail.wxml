@@ -1,0 +1,143 @@
+<view class="page page-bottom" wx:if="{{detail}}">
+  <!-- 状态头 -->
+  <view class="status-card status-{{detail.status}}">
+    <view class="sc-top">
+      <view>
+        <view class="sc-state">{{detail.statusText}}</view>
+        <view class="sc-no" bindtap="copyNo">{{detail.waybillNo}} · 复制</view>
+      </view>
+      <view class="sc-pet">
+        <view class="sc-avatar" style="background:{{detail.pet.color}}">{{avatarText}}</view>
+        <view class="sc-pet-name">{{detail.pet.name}}</view>
+      </view>
+    </view>
+
+    <view class="sc-eta" wx:if="{{detail.status === 'IN_TRANSIT'}}">
+      <text class="sc-eta-k">预计送达</text>
+      <text class="sc-eta-v">{{detail.estimateTime}}</text>
+    </view>
+    <view class="sc-eta" wx:elif="{{detail.status === 'ARRIVED'}}">
+      <text class="sc-eta-k">{{detail.handoverTime ? '已到站交付' : '已到达目的地'}}</text>
+      <text class="sc-eta-v">{{detail.handoverTime ? '等待客户签收' : '等待司机确认交付'}}</text>
+    </view>
+    <view class="sc-eta" wx:elif="{{detail.status === 'DELIVERED'}}">
+      <text class="sc-eta-k">签收时间</text>
+      <text class="sc-eta-v">{{detail.deliveredTime}}</text>
+    </view>
+    <view class="sc-eta" wx:else>
+      <text class="sc-eta-k">下单时间</text>
+      <text class="sc-eta-v">{{detail.createdAt}}</text>
+    </view>
+
+    <view class="sc-progress">
+      <view class="sc-bar"><view class="sc-in" style="width:{{detail.progress}}%"></view></view>
+      <view class="sc-info">
+        <text>已行 {{detail.progress}}%</text>
+        <text>剩余 {{remainText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="ops">
+    <view class="op" bindtap="goTrack">
+      <view class="op-icon">📍</view>
+      <text>实时位置</text>
+    </view>
+    <view class="op" bindtap="goEnv">
+      <view class="op-icon">🌡</view>
+      <text>环境监控</text>
+    </view>
+    <view class="op" bindtap="goEta">
+      <view class="op-icon">⏱</view>
+      <text>ETA 对比</text>
+    </view>
+    <view class="op" wx:if="{{canHandover}}" bindtap="doHandover">
+      <view class="op-icon">📦</view>
+      <text>确认交付</text>
+    </view>
+    <view class="op" wx:if="{{canSign}}" bindtap="goSign">
+      <view class="op-icon">✍</view>
+      <text>确认签收</text>
+    </view>
+  </view>
+
+  <!-- 订单状态提醒：派单 / 接单 / 签收各推一条，一次授权只够推一条 -->
+  <view class="sub-card" wx:if="{{subVisible}}">
+    <view class="flex1">
+      <view class="sub-title">微信状态提醒</view>
+      <view class="sub-desc">
+        {{subQuota > 0 ? '还剩 ' + subQuota + ' 条额度，派单 / 接单 / 签收自动通知' : '授权后，派单、接单、签收都会收到微信通知'}}
+      </view>
+    </view>
+    <view class="sub-btn" bindtap="askSubscribe">{{subQuota > 0 ? '再加一条' : '接收提醒'}}</view>
+  </view>
+
+  <!-- 宠物信息 -->
+  <view class="card">
+    <view class="card-hd"><text class="card-title">宠物信息</text></view>
+    <view class="cell"><text class="cell-k">昵称</text><text class="cell-v">{{detail.pet.name}}</text></view>
+    <view class="cell"><text class="cell-k">品种</text><text class="cell-v">{{detail.pet.species}} · {{detail.pet.breed}}</text></view>
+    <view class="cell"><text class="cell-k">体重</text><text class="cell-v num">{{detail.pet.weight}} kg</text></view>
+    <view class="cell"><text class="cell-k">增值服务</text>
+      <view class="tags cell-v">
+        <text class="tag" wx:for="{{detail.services}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 收发货地址 -->
+  <view class="card">
+    <view class="card-hd"><text class="card-title">收发货信息</text></view>
+    <view class="addr">
+      <view class="addr-row">
+        <view class="dot dot-from">发</view>
+        <view class="flex1">
+          <view class="addr-city">{{detail.from.city}}</view>
+          <view class="addr-detail">{{detail.from.detail}}</view>
+          <view class="addr-contact">{{detail.from.contact}} · {{detail.from.phone}}</view>
+        </view>
+      </view>
+      <view class="addr-line"></view>
+      <view class="addr-row">
+        <view class="dot dot-to">收</view>
+        <view class="flex1">
+          <view class="addr-city">{{detail.to.city}}</view>
+          <view class="addr-detail">{{detail.to.detail}}</view>
+          <view class="addr-contact">{{detail.to.contact}} · {{detail.to.phone}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 车辆与费用 -->
+  <view class="card">
+    <view class="card-hd"><text class="card-title">承运信息</text></view>
+    <view class="cell"><text class="cell-k">车牌号</text><text class="cell-v">{{detail.vehicle.plateNo}}</text></view>
+    <view class="cell"><text class="cell-k">司机</text>
+      <view class="cell-v"><text>{{detail.vehicle.driver}}</text><text class="call" wx:if="{{detail.vehicle.phone}}" bindtap="callDriver"> 拨号</text></view>
+    </view>
+    <view class="cell"><text class="cell-k">车型</text><text class="cell-v">{{detail.vehicle.model}}</text></view>
+    <view class="cell"><text class="cell-k">温区</text><text class="cell-v">{{detail.vehicle.tempControl}}</text></view>
+    <view class="cell"><text class="cell-k">运费</text><text class="cell-v num txt-danger">¥{{feeText}}</text></view>
+    <view class="cell"><text class="cell-k">下单时间</text><text class="cell-v">{{detail.createdAt}}</text></view>
+  </view>
+
+  <!-- 时间轴 -->
+  <view class="card">
+    <view class="card-hd"><text class="card-title">运输进程</text></view>
+    <timeline list="{{detail.timeline}}"></timeline>
+  </view>
+</view>
+
+<view class="footer-bar" wx:if="{{detail && (canCancel || canSign || canHandover)}}">
+  <view class="row">
+    <view class="btn btn-line flex1 mr16" wx:if="{{canCancel}}" bindtap="cancelOrder">取消运单</view>
+    <!-- 司机：交付。客户本人：签收。两个动作不属于同一个人 -->
+    <view class="btn btn-primary flex1" wx:if="{{canHandover}}" bindtap="doHandover">确认到站交付</view>
+    <view class="btn btn-primary flex1" wx:if="{{canSign}}" bindtap="goSign">确认签收</view>
+    <view class="btn btn-primary flex1" wx:if="{{canCancel && !canSign && !canHandover}}" bindtap="goTrack">等待揽收</view>
+  </view>
+</view>
+
+<empty-state wx:if="{{!loading && !detail}}" text="运单不存在" desc="请返回列表重新选择"></empty-state>

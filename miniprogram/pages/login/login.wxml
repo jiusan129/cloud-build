@@ -1,0 +1,72 @@
+<view class="login">
+  <!-- 品牌区 -->
+  <view class="hd">
+    <view class="hd-circle c1"></view>
+    <view class="hd-circle c2"></view>
+    <view class="hd-inner">
+      <view class="brand">宠物运输全程监控</view>
+      <view class="brand-sub">PET LOGISTICS MONITORING</view>
+      <view class="brand-tag">微信授权 · 自动识别身份</view>
+    </view>
+  </view>
+
+  <view class="nav-back" bindtap="skip">‹</view>
+
+  <!-- 微信授权登录 -->
+  <view class="auth-card">
+    <view class="auth-row">
+      <view class="wx-badge">微</view>
+      <view class="flex1">
+        <view class="auth-title">微信一键登录</view>
+        <view class="auth-desc">用你的微信标识去匹配管理员录入的工作身份</view>
+      </view>
+    </view>
+
+    <view class="wx-btn {{loading ? 'wx-btn-loading' : ''}}" bindtap="wxLogin">
+      {{loading ? '正在登录…' : '微信授权登录'}}
+    </view>
+
+    <view class="auth-note">
+      未被录入工作身份的微信，将自动以「客户」身份使用，可直接下单托运
+    </view>
+    <view class="err" wx:if="{{errMsg}}">{{errMsg}}</view>
+  </view>
+
+  <!-- 员工通道 -->
+  <view class="card staff-card">
+    <view class="staff-ic">员</view>
+    <view class="flex1">
+      <view class="staff-title">我是员工</view>
+      <view class="staff-desc">司机 / 客服 / 管理员首次使用，需绑定后台录入的工号</view>
+    </view>
+    <view class="staff-btn" bindtap="goBind">去绑定 ›</view>
+  </view>
+
+  <!-- 演示：模拟不同微信号 -->
+  <view class="demo" wx:if="{{showDemo}}">
+    <view class="demo-hd">
+      <text class="demo-title">演示模式 · 模拟不同微信号</text>
+    </view>
+    <view class="demo-grid">
+      <view
+        class="demo-item"
+        wx:for="{{demoRoles}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="demoLogin"
+      >
+        <view class="demo-ic" style="background:{{item.color}}">{{item.initial}}</view>
+        <view class="demo-name">{{item.name}}</view>
+        <view class="demo-alias">{{item.alias}}</view>
+      </view>
+    </view>
+    <view class="demo-note">
+      真实环境下一个微信号只对应一个身份。这里模拟「该角色员工已绑定微信」的登录结果，用于答辩演示四端界面。
+    </view>
+  </view>
+
+  <view class="skip" bindtap="skip">暂不登录，先逛逛</view>
+  <view class="foot">
+    登录即表示同意《服务协议》与《隐私政策》 · 本科毕业设计演示环境
+  </view>
+</view>

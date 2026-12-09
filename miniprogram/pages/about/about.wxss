@@ -1,0 +1,61 @@
+.logo-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 0 40rpx;
+}
+.logo {
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 36rpx;
+  background: linear-gradient(135deg, #2BA471 0%, #1E8F60 100%);
+  color: #fff;
+  font-size: 60rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+.app-name { font-size: 32rpx; font-weight: 600; }
+.app-ver { font-size: 22rpx; color: #8F959E; margin-top: 8rpx; }
+
+.txt { font-size: 26rpx; color: #646A73; line-height: 1.9; }
+
+/* 算法与实现 */
+.algo {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #EFF0F1;
+}
+.algo:last-child { border-bottom: none; padding-bottom: 0; }
+.algo-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.algo-name { font-size: 27rpx; font-weight: 600; }
+.algo-tag {
+  font-size: 20rpx;
+  color: #2BA471;
+  background: #E7F5EF;
+  padding: 2rpx 12rpx;
+  border-radius: 6rpx;
+  flex-shrink: 0;
+  margin-left: 12rpx;
+}
+.algo-desc {
+  font-size: 23rpx;
+  color: #646A73;
+  line-height: 1.6;
+  margin-top: 8rpx;
+}
+
+.limit { background: #FFFDF7; border: 1rpx solid #FFE8B8; }
+.lim { font-size: 24rpx; color: #8A6D3B; line-height: 1.9; }
+
+.copyright {
+  text-align: center;
+  font-size: 20rpx;
+  color: #B7BBC0;
+  padding: 32rpx 0 16rpx;
+}

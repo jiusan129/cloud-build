@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.pet</groupId>
+    <artifactId>pet-monitor</artifactId>
+    <version>1.0.0</version>
+  </parent>
+
+  <artifactId>pet-algorithm</artifactId>
+  <name>pet-algorithm</name>
+  <description>停留点识别（DBSCAN）与 ETA 预测（线性/历史/卡尔曼/融合），纯 Java 实现，不依赖 Spring</description>
+
+  <!-- 刻意不引入任何 Spring / Web 依赖：
+       算法要能被单独编译、单独跑单元测试，也能直接搬去做离线实验。
+       如果哪天需要换掉 Web 框架或做批量跑批，这一层不用改。 -->
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>

@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "派单中心",
+  "navigationBarBackgroundColor": "#8B7CF6",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "empty-state": "/components/empty-state/index",
+    "role-tabbar": "/components/role-tabbar/role-tabbar"
+  }
+}

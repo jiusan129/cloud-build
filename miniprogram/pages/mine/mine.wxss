@@ -1,0 +1,198 @@
+.user-card {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #2BA471 0%, #1E8F60 100%);
+  border-radius: 20rpx;
+  padding: 32rpx 28rpx;
+  color: #fff;
+  margin-bottom: 24rpx;
+}
+.uc-avatar {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  font-weight: 600;
+  margin-right: 22rpx;
+}
+.uc-name { font-size: 34rpx; font-weight: 600; }
+.uc-role {
+  font-size: 20rpx;
+  font-weight: 400;
+  background: rgba(255, 255, 255, 0.25);
+  padding: 2rpx 12rpx;
+  border-radius: 6rpx;
+  margin-left: 12rpx;
+}
+.uc-phone { font-size: 24rpx; opacity: 0.85; margin-top: 6rpx; }
+.uc-level { font-size: 20rpx; opacity: 0.8; margin-top: 8rpx; }
+
+.stat-row {
+  display: flex;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx 0;
+  margin-bottom: 24rpx;
+}
+.stat-cell { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.stat-num { font-size: 38rpx; font-weight: 600; }
+.stat-k { font-size: 22rpx; color: #8F959E; margin-top: 6rpx; }
+
+.menu-card { padding: 8rpx 28rpx; }
+.menu {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #EFF0F1;
+}
+.menu:last-child { border-bottom: none; }
+.menu-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 600;
+  margin-right: 20rpx;
+}
+.mi-gray { background: #C9CDD3; }
+.menu-label { font-size: 28rpx; }
+.menu-desc { font-size: 22rpx; color: #8F959E; margin-top: 4rpx; }
+.menu-arrow { font-size: 32rpx; color: #C9CDD3; }
+
+.logout {
+  background: #fff;
+  border-radius: 16rpx;
+  text-align: center;
+  padding: 26rpx;
+  font-size: 28rpx;
+  color: #F54A45;
+}
+.ver { text-align: center; font-size: 20rpx; color: #B7BBC0; margin-top: 28rpx; }
+
+/* ==================== 未登录态 ==================== */
+
+/* 深色头图：负 margin 抵消 .page 的 24rpx 内边距，做成通栏 */
+.gh {
+  position: relative;
+  height: 190rpx;
+  margin: -24rpx -24rpx 0;
+  background: linear-gradient(135deg, #33393a 0%, #23282a 100%);
+  border-radius: 0 0 44rpx 44rpx;
+  overflow: hidden;
+}
+
+/* 爪印：掌垫 + 四个脚趾，纯 CSS 绘制，不依赖图片 */
+.gh-paw,
+.gh-paw2 {
+  position: relative;
+  width: 134rpx;
+  height: 118rpx;
+}
+.gh-paw {
+  position: absolute;
+  right: -8rpx;
+  top: -32rpx;
+  transform: rotate(-14deg);
+}
+.gh-paw .pw-toe,
+.gh-paw .pw-pad { background: rgba(43, 164, 113, 0.24); }
+.gh-paw2 .pw-toe,
+.gh-paw2 .pw-pad { background: #2BA471; }
+
+.pw-toe {
+  position: absolute;
+  width: 30rpx;
+  height: 38rpx;
+  border-radius: 50%;
+}
+.pw-toe.t1 { left: 2rpx; top: 20rpx; }
+.pw-toe.t2 { left: 34rpx; top: 2rpx; }
+.pw-toe.t3 { left: 70rpx; top: 2rpx; }
+.pw-toe.t4 { left: 102rpx; top: 20rpx; }
+.pw-pad {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 84rpx;
+  height: 68rpx;
+  border-radius: 48% 48% 46% 46% / 56% 56% 44% 44%;
+}
+
+/* 圆形头像：负 margin 跨出深色头图底边 */
+.gh-av {
+  position: relative;
+  z-index: 2;
+  width: 168rpx;
+  height: 168rpx;
+  border-radius: 50%;
+  background: #fff;
+  margin: -84rpx auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(35, 40, 42, 0.12);
+}
+.gh-name {
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-top: 20rpx;
+}
+.gh-sub {
+  text-align: center;
+  font-size: 22rpx;
+  color: #8F959E;
+  margin-top: 8rpx;
+}
+
+/* 我的订单：整块可点，全页最醒目的入口 */
+.ord-entry {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 16rpx;
+  height: 112rpx;
+  margin: 28rpx 0 24rpx;
+}
+.ord-t { font-size: 30rpx; font-weight: 500; color: #1F2329; }
+.ord-arrow {
+  position: absolute;
+  right: 28rpx;
+  font-size: 32rpx;
+  color: #C9CDD3;
+}
+
+/* 通用菜单：单色圆形图标，比角色菜单更轻 */
+.g-menu-card { padding: 0 28rpx; margin-bottom: 24rpx; }
+.g-menu {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid #EFF0F1;
+}
+.g-menu:last-child { border-bottom: none; }
+.g-menu-ic {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: #F2F4F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  color: #4E5969;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+.g-menu-lb { flex: 1; font-size: 29rpx; color: #1F2329; }

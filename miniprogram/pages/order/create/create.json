@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "下单寄运",
+  "usingComponents": {
+    "empty-state": "/components/empty-state/index",
+    "role-tabbar": "/components/role-tabbar/role-tabbar"
+  }
+}

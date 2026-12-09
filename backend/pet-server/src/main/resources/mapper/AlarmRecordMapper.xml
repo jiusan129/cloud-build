@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pet.monitor.mapper.AlarmRecordMapper">
+
+    <!-- 客服工单池的排序就是业务规则：先未处理，再按严重程度，最后按时间倒序。
+         FIELD() 让 CRITICAL 排最前，比 CASE WHEN 短且不走索引也够快（量小）。
+
+         告警 + 运单 + 宠物 + 规则名这 4 表 join 原来写在这里，v1.2 起收进视图
+         v_alarm_detail（客服首页、告警列表、告警详情共用）。排序留在 mapper：
+         视图里写 ORDER BY 会被优化器忽略，写进去只会误导后来的人。 -->
+    <select id="selectFlat" resultType="com.pet.monitor.domain.dto.AlarmFlat">
+        SELECT *
+        FROM v_alarm_detail
+        <where>
+            <if test="id != null">AND id = #{id}</if>
+            <if test="level != null and level != ''">AND level = #{level}</if>
+            <if test="handled != null">AND handled = #{handled}</if>
+            <if test="ownerId != null">AND owner_id = #{ownerId}</if>
+            <if test="driverId != null">AND driver_id = #{driverId}</if>
+        </where>
+        ORDER BY handled ASC,
+                 FIELD(level, 'CRITICAL', 'WARNING', 'INFO'),
+                 alarm_time DESC
+    </select>
+</mapper>

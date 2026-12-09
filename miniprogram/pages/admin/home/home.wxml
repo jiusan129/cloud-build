@@ -1,0 +1,134 @@
+<view class="page page-tab">
+  <!-- 顶部 -->
+  <view class="hero">
+    <view class="row between">
+      <view class="flex1">
+        <view class="hero-name">{{user.nickname || '系统管理员'}}</view>
+        <view class="hero-meta">{{user.title || '超级管理员'}} · {{user.dept || '平台运营中心'}}</view>
+      </view>
+      <view class="hero-status">
+        <view class="hs-dot"></view>
+        <text>系统正常</text>
+      </view>
+    </view>
+    <view class="hero-kpi">
+      <view class="hk-item">
+        <text class="hk-num num">{{stats.onTimeRate || 0}}%</text>
+        <text class="hk-k">全平台准点率</text>
+      </view>
+      <view class="hk-item">
+        <text class="hk-num num">{{stats.userCount || 0}}</text>
+        <text class="hk-k">系统账号</text>
+      </view>
+      <view class="hk-item">
+        <text class="hk-num num">{{stats.carrierCount || 0}}</text>
+        <text class="hk-k">合作承运商</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 核心指标 -->
+  <view class="kpi-grid">
+    <view class="kpi" bindtap="goWaybill">
+      <text class="kpi-num num">{{stats.totalWaybill || 0}}</text>
+      <text class="kpi-k">累计运单</text>
+    </view>
+    <view class="kpi" bindtap="goWaybill">
+      <text class="kpi-num num c-info">{{stats.inTransit || 0}}</text>
+      <text class="kpi-k">在途运输</text>
+    </view>
+    <view class="kpi" bindtap="goDispatch">
+      <text class="kpi-num num c-warn">{{stats.pendingPickup || 0}}</text>
+      <text class="kpi-k">待揽收</text>
+    </view>
+    <view class="kpi" bindtap="goAlarm">
+      <text class="kpi-num num c-danger">{{stats.unhandledAlarm || 0}}</text>
+      <text class="kpi-k">未处理告警</text>
+    </view>
+  </view>
+
+  <!-- 运单趋势 -->
+  <view class="card">
+    <view class="card-hd">
+      <text class="card-title">近 7 日运单量</text>
+      <text class="card-more">单位：单</text>
+    </view>
+    <view class="chart">
+      <view class="bar-col" wx:for="{{trend}}" wx:key="label">
+        <text class="bar-val num">{{item.value}}</text>
+        <view class="bar-wrap">
+          <view class="bar" style="height:{{item.h}}%"></view>
+        </view>
+        <text class="bar-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 角色分布 -->
+  <view class="card">
+    <view class="card-hd">
+      <text class="card-title">账号角色分布</text>
+      <text class="card-more">共 {{totalRole}} 个</text>
+    </view>
+    <view class="rd-item" wx:for="{{roleDist}}" wx:key="name">
+      <view class="rd-top">
+        <view class="row">
+          <view class="rd-dot" style="background:{{item.color}}"></view>
+          <text class="rd-name">{{item.name}}</text>
+        </view>
+        <text class="rd-count num">{{item.count}} · {{item.pct}}%</text>
+      </view>
+      <view class="rd-track">
+        <view class="rd-fill" style="width:{{item.pct}}%;background:{{item.color}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 承运商排行 -->
+  <view class="card">
+    <view class="card-hd">
+      <text class="card-title">承运商运单排行</text>
+    </view>
+    <view class="rank-item" wx:for="{{carrierRank}}" wx:key="name">
+      <view class="rank-no {{index < 3 ? 'top' : ''}}">{{index + 1}}</view>
+      <view class="flex1">
+        <view class="rank-name">{{item.name}}</view>
+        <view class="rank-meta">{{item.orders}} 单 · 准点率 {{item.rate}}%</view>
+      </view>
+      <view class="rank-bar">
+        <view class="rank-fill" style="width:{{item.rate}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 系统状态 -->
+  <view class="card">
+    <view class="card-hd">
+      <text class="card-title">系统运行状态</text>
+      <text class="card-more" bindtap="goConfig">阈值配置 ›</text>
+    </view>
+    <view class="ss-item" wx:for="{{systemStatus}}" wx:key="name">
+      <view class="ss-dot {{item.ok ? 'ok' : 'bad'}}"></view>
+      <text class="ss-name">{{item.name}}</text>
+      <text class="ss-desc">{{item.desc}}</text>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="quick">
+    <view class="q-item" bindtap="goDispatch">
+      <view class="q-icon">派</view>
+      <text>派单中心</text>
+    </view>
+    <view class="q-item" bindtap="goUsers">
+      <view class="q-icon">账</view>
+      <text>账号管理</text>
+    </view>
+    <view class="q-item" bindtap="goWaybill">
+      <view class="q-icon">运</view>
+      <text>运单监控</text>
+    </view>
+  </view>
+</view>
+
+<role-tabbar />

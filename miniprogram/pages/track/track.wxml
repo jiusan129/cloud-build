@@ -1,0 +1,76 @@
+<view class="track-page">
+  <map
+    wx:if="{{loaded}}"
+    class="map"
+    latitude="{{latitude}}"
+    longitude="{{longitude}}"
+    scale="{{scale}}"
+    polyline="{{polyline}}"
+    circles="{{circles}}"
+    show-location="{{true}}"
+    enable-traffic="{{false}}"
+    enable-zoom="{{true}}"
+    enable-scroll="{{true}}"
+  ></map>
+
+  <view class="refresh-btn" bindtap="refresh">刷新</view>
+
+  <!-- 定位降级提示：模拟坐标不会画进轨迹，必须明确告诉用户线为什么停住 -->
+  <view class="degrade-tip" wx:if="{{positionDegraded}}">
+    <text class="dt-icon">!</text>
+    <text class="dt-text">{{degradedText}}</text>
+  </view>
+
+  <!-- 图例 -->
+  <view class="legend">
+    <view class="lg"><view class="lg-line lg-travel"></view><text>已行驶</text></view>
+    <view class="lg" wx:if="{{hasPlanned}}"><view class="lg-line lg-plan"></view><text>规划路径</text></view>
+    <view class="lg"><view class="lg-dot lg-start"></view><text>起点</text></view>
+    <view class="lg"><view class="lg-dot lg-current"></view><text>当前位置</text></view>
+    <view class="lg"><view class="lg-dot lg-end"></view><text>终点</text></view>
+  </view>
+
+  <!-- 底部信息卡 -->
+  <view class="info-panel" wx:if="{{detail}}">
+    <view class="ip-hd">
+      <view>
+        <view class="ip-plate">{{detail.vehicle.plateNo}}</view>
+        <view class="ip-driver">{{detail.vehicle.driver}} · {{detail.vehicle.model}}</view>
+      </view>
+      <view class="ip-call" bindtap="callDriver" wx:if="{{detail.vehicle.phone}}">呼叫</view>
+    </view>
+
+    <!-- 干线走廊途经点：这条线就是 OFF_ROUTE 的判定基线 -->
+    <view class="ip-route" wx:if="{{hasPlanned}}">
+      <scroll-view scroll-x class="ip-route-scroll" enable-flex="{{true}}">
+        <view class="wp" wx:for="{{waypoints}}" wx:key="seq">
+          <text class="wp-name">{{item.name}}</text>
+          <text class="wp-km">{{item.kmText}} km</text>
+        </view>
+      </scroll-view>
+      <view class="ip-route-km">规划 {{plannedKm}} km</view>
+    </view>
+
+    <view class="ip-metrics">
+      <view class="ip-m">
+        <text class="ip-num num">{{currentSpeed}}</text>
+        <text class="ip-unit">km/h</text>
+        <text class="ip-k">当前时速</text>
+      </view>
+      <view class="ip-m">
+        <text class="ip-num num">{{remainText}}</text>
+        <text class="ip-k">距目的地</text>
+      </view>
+      <view class="ip-m">
+        <text class="ip-num num">{{detail.progress}}%</text>
+        <text class="ip-k">已行进度</text>
+      </view>
+    </view>
+
+    <view class="ip-eta">
+      <text class="ip-eta-k">预计送达</text>
+      <text class="ip-eta-v">{{etaText}}</text>
+      <view class="ip-detail" bindtap="goDetail">运单详情 ›</view>
+    </view>
+  </view>
+</view>

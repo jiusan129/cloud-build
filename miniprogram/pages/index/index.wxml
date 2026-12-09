@@ -1,0 +1,213 @@
+<view class="page page-tab">
+  <!-- ==================== 客户端：运单概览 ==================== -->
+  <block wx:if="{{ownerView}}">
+    <view class="hero">
+      <view class="hero-hd">
+        <view>
+          <view class="hero-title">{{greeting}}，{{user.nickname || '用户'}}</view>
+          <view class="hero-sub">今天有 {{stats.inTransit || 0}} 只毛孩子在路上</view>
+        </view>
+        <view class="hero-ops">
+          <view class="hero-msg" bindtap="goMessage">
+            <view class="dot" wx:if="{{stats.unreadMessage > 0}}"></view>
+            <text>消息</text>
+          </view>
+          <view class="hero-msg" bindtap="goSwitch">切换</view>
+        </view>
+      </view>
+      <view class="hero-stats">
+        <view class="hs" bindtap="goWaybillList">
+          <text class="hs-num num">{{stats.total || 0}}</text>
+          <text class="hs-label">累计运单</text>
+        </view>
+        <view class="hs">
+          <text class="hs-num num">{{stats.inTransit || 0}}</text>
+          <text class="hs-label">运输中</text>
+        </view>
+        <view class="hs" bindtap="goAlarm">
+          <text class="hs-num num">{{stats.unhandledAlarm || 0}}</text>
+          <text class="hs-label">待处理告警</text>
+        </view>
+        <view class="hs">
+          <text class="hs-num num">{{stats.delivered || 0}}</text>
+          <text class="hs-label">已完成</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快捷入口 -->
+    <view class="quick">
+      <view class="q-item" bindtap="goOrder">
+        <view class="q-icon q-green">＋</view>
+        <text class="q-text">立即下单</text>
+      </view>
+      <view class="q-item" bindtap="goPets">
+        <view class="q-icon q-blue">宠</view>
+        <text class="q-text">宠物档案</text>
+      </view>
+      <view class="q-item" bindtap="goWaybillList">
+        <view class="q-icon q-orange">单</view>
+        <text class="q-text">我的订单</text>
+      </view>
+      <view class="q-item" bindtap="goEta">
+        <view class="q-icon q-purple">时</view>
+        <text class="q-text">ETA 预测</text>
+      </view>
+    </view>
+
+    <!-- 最新告警提醒 -->
+    <view class="alarm-tip" wx:if="{{latestAlarm}}" bindtap="goAlarm">
+      <view class="at-left">
+        <view class="at-dot"></view>
+        <view class="flex1">
+          <view class="at-title">{{latestAlarm.title}}</view>
+          <view class="at-desc">{{latestAlarm.waybillNo}} · {{latestAlarm.petName}} · {{latestAlarm.time}}</view>
+        </view>
+      </view>
+      <text class="at-arrow">›</text>
+    </view>
+
+    <!-- 进行中运单 -->
+    <view class="section-hd">
+      <text class="section-title">进行中的运单</text>
+      <text class="section-more" bindtap="goWaybillList">全部 ›</text>
+    </view>
+
+    <view
+      class="card trip"
+      wx:for="{{inTransit}}"
+      wx:key="id"
+      bindtap="goDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="trip-hd">
+        <view class="row">
+          <view class="avatar" style="background:{{item.pet.color}}">{{item.avatarText}}</view>
+          <view class="trip-meta">
+            <view class="trip-name">{{item.pet.name}} <text class="trip-breed">{{item.pet.breed}}</text></view>
+            <view class="trip-no">{{item.waybillNo}}</view>
+          </view>
+        </view>
+        <status-tag status="{{item.status}}" text="{{item.statusText}}"></status-tag>
+      </view>
+
+      <view class="trip-route">
+        <text class="route-from">{{item.from}}</text>
+        <view class="route-line"><view class="route-dash"></view></view>
+        <text class="route-to">{{item.to}}</text>
+      </view>
+
+      <view class="progress">
+        <view class="progress-bar"><view class="progress-in" style="width:{{item.progress}}%"></view></view>
+        <view class="progress-info">
+          <text>已行 {{item.progress}}%</text>
+          <text>剩余 {{item.remainText}}</text>
+        </view>
+      </view>
+
+      <view class="trip-env">
+        <view class="env-item"><text class="env-k">舱温</text><text class="env-v num">{{item.tempText}}</text></view>
+        <view class="env-item"><text class="env-k">湿度</text><text class="env-v num">{{item.humidityText}}</text></view>
+        <view class="env-item"><text class="env-k">预计到达</text><text class="env-v">{{item.estimateTime}}</text></view>
+      </view>
+    </view>
+
+    <empty-state
+      wx:if="{{!loading && inTransit.length === 0}}"
+      text="暂无进行中的运单"
+      desc="下单后可以在这里实时查看运输状态"
+      actionText="去下单"
+      bind:action="goOrder"
+    ></empty-state>
+  </block>
+
+  <!-- ==================== 游客 / 其他角色：平台介绍 ==================== -->
+  <block wx:else>
+    <!-- 游客：品牌头图 -->
+    <view class="g-hero" wx:if="{{guest}}">
+      <view class="g-title">宠物运输全程监控</view>
+      <view class="g-sub">让每一只毛孩子的旅途都看得见</view>
+      <view class="g-tags">
+        <text class="g-tag">实时定位</text>
+        <text class="g-tag">环境监控</text>
+        <text class="g-tag">智能告警</text>
+        <text class="g-tag">送达预测</text>
+      </view>
+    </view>
+
+    <!-- 游客：登录提示条 -->
+    <view class="g-tip" wx:if="{{guest}}" bindtap="goLogin">
+      <view class="flex1">
+        <view class="g-tip-title">微信授权登录</view>
+        <view class="g-tip-desc">登录后可在线下单、查看订单与运输轨迹</view>
+      </view>
+      <view class="g-tip-btn">微信登录 ›</view>
+    </view>
+
+    <!-- 游客：服务入口（自助查运费 / 联系客服 / 看指南） -->
+    <view class="svc" wx:if="{{guest}}">
+      <view
+        class="svc-i"
+        wx:for="{{services}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="onService"
+      >
+        <view class="svc-ic" style="background:{{item.bg}};color:{{item.color}}">{{item.icon}}</view>
+        <text class="svc-tx">{{item.label}}</text>
+      </view>
+    </view>
+
+    <!-- 其他角色：身份提示条 -->
+    <view class="role-tip" wx:if="{{!guest}}">
+      <view class="rt-avatar" style="background:{{roleMeta.color}}">{{userInitial}}</view>
+      <view class="flex1">
+        <view class="rt-name">{{roleMeta.name}} · {{user.nickname}}</view>
+        <view class="rt-desc">当前身份不是客户端，工作台里才有对应功能</view>
+      </view>
+      <view class="rt-btn" style="color:{{roleMeta.color}};background:{{roleMeta.light}}" bindtap="goRoleHome">去工作台</view>
+    </view>
+
+    <!-- 平台能力 -->
+    <view class="section-hd">
+      <text class="section-title">平台能做什么</text>
+    </view>
+    <view class="g-caps">
+      <view class="g-cap" wx:for="{{caps}}" wx:key="name" style="width: 314rpx; height: 203rpx; display: block; box-sizing: border-box">
+        <view class="g-cap-icon" style="background:{{item.color}}">{{item.icon}}</view>
+        <view class="g-cap-name">{{item.name}}</view>
+        <view class="g-cap-desc">{{item.desc}}</view>
+      </view>
+    </view>
+
+    <!-- 服务流程 -->
+    <view class="section-hd">
+      <text class="section-title">托运流程</text>
+    </view>
+    <view class="card">
+      <view class="g-flow">
+        <view class="g-step" wx:for="{{flowSteps}}" wx:key="*this">
+          <view class="g-step-dot">{{index + 1}}</view>
+          <text class="g-step-name">{{item}}</text>
+          <view class="g-step-line" wx:if="{{index < 3}}"></view>
+        </view>
+      </view>
+      <view class="g-flow-desc">
+        从下单到签收，每一步都有传感器数据与位置记录，签收时完成健康检查并留存签字凭证。
+      </view>
+    </view>
+
+    <!-- 行动按钮 -->
+    <view class="g-cta" wx:if="{{guest}}">
+      <view class="btn btn-primary flex1 mr16" bindtap="goOrder">立即下单</view>
+      <view class="btn btn-line flex1" bindtap="goWaybillList">查看订单</view>
+    </view>
+    <view class="g-cta" wx:else>
+      <view class="btn btn-primary flex1" bindtap="goRoleHome">进入{{roleMeta.name}}工作台</view>
+    </view>
+
+    <view class="g-foot">继续浏览无需登录，使用下单与订单功能时再登录即可</view>
+  </block>
+</view>
+
+<role-tabbar />
